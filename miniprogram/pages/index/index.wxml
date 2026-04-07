@@ -1,0 +1,146 @@
+<view class="container">
+  <!-- 墨迹装饰 -->
+  <view class="ink-splash" style="top: 100rpx; right: 50rpx;"></view>
+  <view class="ink-splash" style="bottom: 300rpx; left: 30rpx; width: 80rpx; height: 80rpx;"></view>
+
+  <!-- 诗意头部 -->
+  <view class="poetic-header">
+    <view class="greeting-section">
+      <text class="greeting-time">{{poeticTime}}</text>
+      <text class="greeting-verse">{{poeticGreeting}}</text>
+    </view>
+    <view class="date-section">
+      <text class="lunar-date">{{lunarDate}}</text>
+      <text class="solar-date">{{todayDate}}</text>
+    </view>
+  </view>
+
+  <!-- 今日偶遇的句子 -->
+  <view class="daily-encounter" wx:if="{{dailySentence}}">
+    <view class="encounter-label">
+      <text class="label-text">今日偶遇</text>
+      <view class="label-line"></view>
+    </view>
+    <view class="encounter-content" bindtap="readSentence">
+      <text class="encounter-en">{{dailySentence.en}}</text>
+      <text class="encounter-cn">{{dailySentence.cn}}</text>
+      <view class="encounter-meta">
+        <text class="encounter-source">{{dailySentence.source}}</text>
+        <text class="encounter-time">{{dailySentence.time}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 遗忘曲线可视化 - 植物意象 -->
+  <view class="memory-garden">
+    <view class="garden-label">
+      <text class="label-text">记忆花园</text>
+      <text class="label-hint">{{gardenHint}}</text>
+    </view>
+    <view class="garden-visual">
+      <view wx:for="{{memoryPlants}}" wx:key="id" class="plant-item {{item.state}}" style="left: {{item.x}}%; bottom: {{item.height}}%;">
+        <view class="plant-stem"></view>
+        <view class="plant-leaf leaf-left"></view>
+        <view class="plant-leaf leaf-right"></view>
+        <view class="plant-flower" wx:if="{{item.state === 'blooming'}}"></view>
+      </view>
+      <view class="garden-soil"></view>
+    </view>
+    <view class="garden-stats">
+      <view class="stat-bloom">
+        <view class="stat-dot bloom"></view>
+        <text class="stat-text">盛开 {{bloomCount}}</text>
+      </view>
+      <view class="stat-grow">
+        <view class="stat-dot grow"></view>
+        <text class="stat-text">生长 {{growCount}}</text>
+      </view>
+      <view class="stat-wither">
+        <view class="stat-dot wither"></view>
+        <text class="stat-text">待浇灌 {{witherCount}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 语言幽灵 - 记忆碎片 -->
+  <view class="ghost-words" wx:if="{{ghostWords.length > 0}}">
+    <view class="ghost-label">
+      <text class="label-text">记忆碎片</text>
+    </view>
+    <view class="ghost-container">
+      <view 
+        wx:for="{{ghostWords}}" 
+        wx:key="word" 
+        class="ghost-item"
+        style="opacity: {{item.opacity}}; transform: translateX({{item.offset}}rpx) rotate({{item.rotate}}deg);"
+        bindtap="recallWord"
+        data-word="{{item.word}}"
+      >
+        <text class="ghost-word">{{item.word}}</text>
+        <text class="ghost-hint" wx:if="{{item.showHint}}">{{item.meaning}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 三个入口 - 手写信封风格 -->
+  <view class="entrance-section">
+    <view class="entrance-card learn" bindtap="goToStudy">
+      <view class="envelope-flap"></view>
+      <view class="envelope-content">
+        <view class="entrance-icon">✦</view>
+        <view class="entrance-text">
+          <text class="entrance-title">探索新词</text>
+          <text class="entrance-desc">{{learnHint}}</text>
+        </view>
+        <view class="entrance-seal" wx:if="{{todayLearned > 0}}">
+          <text class="seal-text">已探索</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="entrance-card review" bindtap="goToStudy">
+      <view class="envelope-flap"></view>
+      <view class="envelope-content">
+        <view class="entrance-icon">◈</view>
+        <view class="entrance-text">
+          <text class="entrance-title">温故知新</text>
+          <text class="entrance-desc">{{reviewHint}}</text>
+        </view>
+        <view class="entrance-badge" wx:if="{{reviewCount > 0}}">{{reviewCount}}</view>
+      </view>
+    </view>
+
+    <view class="entrance-card dialogue" bindtap="goToAI">
+      <view class="envelope-flap"></view>
+      <view class="envelope-content">
+        <view class="entrance-icon">❋</view>
+        <view class="entrance-text">
+          <text class="entrance-title">与AI对话</text>
+          <text class="entrance-desc">{{dialogueHint}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部留白 -->
+  <view class="bottom-space"></view>
+
+  <!-- 首次欢迎 - 手写信 -->
+  <view wx:if="{{showWelcome}}" class="welcome-overlay" bindtap="hideWelcome">
+    <view class="letter-dialog" catchtap="">
+      <view class="letter-header">
+        <text class="letter-date">{{todayDate}}</text>
+      </view>
+      <view class="letter-body">
+        <text class="letter-greeting">亲爱的学习者：</text>
+        <text class="letter-content">语言是时间的艺术，每一个单词都是一粒种子。在这里，没有打卡的压力，没有进度的追赶，只有你和语言之间的私密对话。</text>
+        <text class="letter-content">愿你在探索中发现惊喜，在遗忘中体会珍贵。</text>
+        <text class="letter-signature">—— 你的语言伙伴</text>
+      </view>
+      <view class="letter-actions">
+        <button class="letter-btn" bindtap="hideWelcome">开始探索</button>
+      </view>
+      <view class="letter-wax"></view>
+    </view>
+  </view>
+</view>

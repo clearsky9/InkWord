@@ -1,0 +1,173 @@
+<view class="container">
+  <!-- 墨迹装饰 -->
+  <view class="ink-splash" style="top: 120rpx; left: 40rpx;"></view>
+  <view class="ink-splash" style="bottom: 200rpx; right: 60rpx; width: 80rpx; height: 80rpx;"></view>
+
+  <!-- 诗意导航 -->
+  <view class="poetic-nav">
+    <view class="nav-left">
+      <view class="back-btn" bindtap="goBack">
+        <text class="back-arrow">←</text>
+      </view>
+      <view class="progress-poetic">
+        <text class="progress-verse">{{currentPoem}}</text>
+        <text class="progress-count">{{currentIndex + 1}} / {{totalWords}}</text>
+      </view>
+    </view>
+    <view class="nav-right">
+      <view class="ink-btn {{isFavorite ? 'active' : ''}}" bindtap="toggleFavorite">
+        <text class="ink-icon">{{isFavorite ? '★' : '☆'}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 单词卡片 - 信笺风格 -->
+  <view wx:if="{{currentWord}}" class="word-parchment">
+    <view class="parchment-edge top"></view>
+    
+    <view class="word-content">
+      <!-- 单词主体 -->
+      <view class="word-header">
+        <view wx:if="{{showAnswer}}" class="word-text">{{currentWord.word}}</view>
+        <view wx:else class="word-hidden">
+          <text class="hidden-hint">?</text>
+        </view>
+        
+        <view class="pronunciation" bindtap="speakWord">
+          <view class="sound-wave">
+            <view class="wave-bar"></view>
+            <view class="wave-bar"></view>
+            <view class="wave-bar"></view>
+          </view>
+          <text wx:if="{{showAnswer}}" class="phonetic">{{currentWord.phonetic}}</text>
+        </view>
+      </view>
+
+      <!-- 释义区域 -->
+      <view wx:if="{{showAnswer}}" class="meaning-section">
+        <view class="meaning-divider">
+          <view class="divider-line"></view>
+          <text class="divider-text">释义</text>
+          <view class="divider-line"></view>
+        </view>
+        <text class="meaning-text">{{currentWord.meaning}}</text>
+      </view>
+
+      <!-- 例句区域 -->
+      <view wx:if="{{showAnswer && currentWord.example}}" class="example-section">
+        <view class="example-quote">
+          <text class="quote-mark">"</text>
+          <text class="example-en">{{currentWord.example}}</text>
+          <text class="example-cn" wx:if="{{currentWord.exampleTranslation}}">{{currentWord.exampleTranslation}}</text>
+          <text class="quote-mark close">"</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="parchment-edge bottom"></view>
+  </view>
+
+  <!-- 选项区域 - 手卷风格 -->
+  <view wx:if="{{!showAnswer}}" class="options-scroll">
+    <view class="scroll-header">
+      <text class="scroll-hint">选择正确的释义</text>
+    </view>
+    <view class="options-list">
+      <view 
+        wx:for="{{options}}" 
+        wx:key="index"
+        class="option-slip {{selectedOption === index ? (isCorrect ? 'correct' : 'wrong') : ''}}"
+        bindtap="selectOption"
+        data-index="{{index}}"
+      >
+        <view class="slip-marker">{{['甲', '乙', '丙', '丁'][index]}}</view>
+        <text class="slip-text">{{item}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 固定底部操作区 -->
+  <view class="fixed-actions">
+    <!-- 上层：揭晓 或 反馈+继续 -->
+    <view class="action-top">
+      <!-- 未揭晓：揭晓按钮 -->
+      <view wx:if="{{!showAnswer}}" class="reveal-btn" bindtap="showAnswer">
+        <text class="btn-text">揭晓</text>
+      </view>
+
+      <!-- 已揭晓：反馈 + 继续（左右排列，各占50%） -->
+      <view wx:else class="feedback-row">
+        <view class="feedback-ink {{isCorrect ? 'success' : 'error'}}">
+          <text class="feedback-text">{{isCorrect ? '了然于心' : '尚需温习'}}</text>
+        </view>
+        <view class="next-btn" bindtap="nextWord">
+          <text class="btn-text">{{currentIndex + 1 >= totalWords ? '完成' : '继续'}}</text>
+          <text class="btn-arrow">→</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 下层：工具栏（始终显示） -->
+    <view class="action-bottom">
+      <view class="scholar-tools">
+        <view class="tool-item" bindtap="showSpellDialog">
+          <view class="tool-icon">✎</view>
+          <text class="tool-name">默写</text>
+        </view>
+        <view class="tool-divider"></view>
+        <view class="tool-item" bindtap="markAsFamiliar">
+          <view class="tool-icon">◈</view>
+          <text class="tool-name">熟记</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 拼写弹窗 - 宣纸风格 -->
+  <view wx:if="{{showSpellDialog}}" class="dialog-overlay" bindtap="hideSpellDialog">
+    <view class="rice-paper-dialog" catchtap="stopPropagation">
+      <view class="paper-header">
+        <text class="paper-title">默写</text>
+      </view>
+      
+      <view wx:if="{{spellSuccess}}" class="spell-success">
+        <text class="success-word">{{currentWord.word}}</text>
+        <text class="success-hint">挥毫自如</text>
+      </view>
+      
+      <view wx:else class="spell-content">
+        <text class="spell-meaning">{{currentWord.meaning}}</text>
+        <view class="spell-hint">根据释义，写出单词</view>
+        <input 
+          class="spell-input" 
+          placeholder="在此书写..." 
+          placeholder-class="input-placeholder"
+          value="{{spellInput}}"
+          bindinput="onSpellInput"
+        />
+      </view>
+      
+      <view class="paper-actions">
+        <view class="paper-btn cancel" bindtap="hideSpellDialog">搁笔</view>
+        <view wx:if="{{!spellSuccess}}" class="paper-btn confirm" bindtap="checkSpell">落墨</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 熟词标记弹窗 -->
+  <view wx:if="{{showFamiliarDialog}}" class="dialog-overlay" bindtap="hideFamiliarDialog">
+    <view class="rice-paper-dialog" catchtap="stopPropagation">
+      <view class="paper-header">
+        <text class="paper-title">标记熟词</text>
+      </view>
+      <view class="familiar-content">
+        <text class="familiar-word">{{currentWord.word}}</text>
+        <text class="familiar-hint">此词已了然于胸，将不再出现于探索之中</text>
+      </view>
+      <view class="paper-actions">
+        <view class="paper-btn cancel" bindtap="hideFamiliarDialog">再思</view>
+        <view class="paper-btn confirm" bindtap="confirmMarkAsFamiliar">确认</view>
+      </view>
+    </view>
+  </view>
+</view>

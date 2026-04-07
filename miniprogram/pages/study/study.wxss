@@ -1,0 +1,607 @@
+.container {
+  min-height: 100vh;
+  background-color: #F7F5F0;
+  background-image: 
+    radial-gradient(ellipse at 20% 30%, rgba(139, 90, 43, 0.03) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 70%, rgba(160, 82, 45, 0.02) 0%, transparent 50%),
+    linear-gradient(180deg, rgba(0,0,0,0.01) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 100% 4rpx;
+  padding: 40rpx 30rpx;
+  padding-bottom: 60rpx;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* 墨迹装饰 */
+.ink-splash {
+  position: absolute;
+  width: 120rpx;
+  height: 120rpx;
+  background: radial-gradient(ellipse, rgba(44, 62, 80, 0.06) 0%, transparent 70%);
+  border-radius: 50%;
+  filter: blur(20rpx);
+  pointer-events: none;
+}
+
+/* 诗意头部 */
+.poetic-header {
+  margin-bottom: 50rpx;
+  padding: 0 10rpx;
+}
+
+.header-content {
+  margin-bottom: 25rpx;
+}
+
+.header-title {
+  display: block;
+  font-family: "STXingkai", "KaiTi", cursive;
+  font-size: 48rpx;
+  color: #2C3E50;
+  margin-bottom: 10rpx;
+}
+
+.header-subtitle {
+  display: block;
+  font-size: 26rpx;
+  color: #A0522D;
+  font-style: italic;
+}
+
+/* 搜索单词框 */
+.search-box {
+  display: flex;
+  align-items: center;
+  padding: 20rpx 25rpx;
+  background: rgba(253, 252, 248, 0.8);
+  border: 2rpx solid rgba(160, 82, 45, 0.2);
+  border-radius: 12rpx;
+  box-shadow: 0 4rpx 12rpx rgba(160, 82, 45, 0.08);
+}
+
+.search-input {
+  flex: 1;
+  height: 60rpx;
+  font-size: 28rpx;
+  color: #2C3E50;
+  border: none;
+  background: transparent;
+}
+
+.search-input::placeholder {
+  color: #A0AEC0;
+  font-size: 26rpx;
+}
+
+.search-btn {
+  padding: 12rpx 24rpx;
+  background: #A0522D;
+  border-radius: 8rpx;
+  margin-left: 15rpx;
+}
+
+.search-icon {
+  font-size: 26rpx;
+  color: #FDFCF8;
+}
+
+/* 手卷选择器 */
+.scroll-selector {
+  display: flex;
+  align-items: center;
+  margin-bottom: 40rpx;
+  position: relative;
+}
+
+.scroll-edge {
+  width: 20rpx;
+  height: 100rpx;
+  background: linear-gradient(180deg, #D4C4A8 0%, #C4B498 100%);
+  border-radius: 4rpx;
+}
+
+.scroll-edge.left {
+  border-radius: 8rpx 0 0 8rpx;
+  box-shadow: inset -4rpx 0 8rpx rgba(0,0,0,0.1);
+}
+
+.scroll-edge.right {
+  border-radius: 0 8rpx 8rpx 0;
+  box-shadow: inset 4rpx 0 8rpx rgba(0,0,0,0.1);
+}
+
+.scroll-content {
+  flex: 1;
+  background: #FDFCF8;
+  padding: 25rpx 30rpx;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 2rpx 8rpx rgba(74, 54, 44, 0.08);
+}
+
+.scroll-label {
+  font-size: 22rpx;
+  color: #A0AEC0;
+  margin-bottom: 8rpx;
+}
+
+.scroll-value {
+  font-size: 30rpx;
+  color: #2C3E50;
+  font-family: "STXingkai", "KaiTi", cursive;
+}
+
+.scroll-arrow {
+  position: absolute;
+  right: 35rpx;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 24rpx;
+  color: #A0AEC0;
+  transition: transform 0.3s ease;
+}
+
+.scroll-arrow.expanded {
+  transform: translateY(-50%) rotate(180deg);
+}
+
+/* 词本选择器 */
+.wordbook-picker {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1000;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s ease;
+}
+
+.wordbook-picker.show {
+  opacity: 1;
+  visibility: visible;
+}
+
+.picker-mask {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(44, 62, 80, 0.5);
+  backdrop-filter: blur(4rpx);
+}
+
+.picker-content {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: #FDFCF8;
+  border-radius: 24rpx 24rpx 0 0;
+  padding: 40rpx 30rpx;
+  max-height: 60vh;
+  overflow-y: auto;
+  transform: translateY(100%);
+  transition: transform 0.3s ease;
+}
+
+.wordbook-picker.show .picker-content {
+  transform: translateY(0);
+}
+
+.picker-title {
+  font-size: 32rpx;
+  color: #2C3E50;
+  font-family: "STXingkai", "KaiTi", cursive;
+  text-align: center;
+  margin-bottom: 30rpx;
+  padding-bottom: 20rpx;
+  border-bottom: 1rpx solid #E8DCC8;
+}
+
+.picker-list {
+  display: flex;
+  flex-direction: column;
+  gap: 15rpx;
+}
+
+.picker-item {
+  display: flex;
+  align-items: center;
+  padding: 25rpx 20rpx;
+  background: #F5F1E8;
+  border-radius: 8rpx;
+  transition: all 0.2s ease;
+}
+
+.picker-item.active {
+  background: rgba(160, 82, 45, 0.1);
+  border: 1rpx solid rgba(160, 82, 45, 0.3);
+}
+
+.item-marker {
+  font-size: 28rpx;
+  color: #A0522D;
+  margin-right: 20rpx;
+}
+
+.item-info {
+  flex: 1;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.item-name {
+  font-size: 28rpx;
+  color: #2C3E50;
+}
+
+.item-count {
+  font-size: 24rpx;
+  color: #A0AEC0;
+}
+
+/* 墨水进度 */
+.ink-progress {
+  background: #FDFCF8;
+  border-radius: 4rpx 12rpx 8rpx 16rpx;
+  padding: 40rpx 35rpx;
+  margin-bottom: 40rpx;
+  box-shadow: 0 2rpx 8rpx rgba(74, 54, 44, 0.08);
+}
+
+.progress-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30rpx;
+}
+
+.label-text {
+  font-size: 28rpx;
+  color: #2C3E50;
+  font-family: "STXingkai", "KaiTi", cursive;
+}
+
+.label-hint {
+  font-size: 22rpx;
+  color: #A0AEC0;
+  font-style: italic;
+}
+
+.ink-visual {
+  height: 200rpx;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 25rpx;
+}
+
+.ink-drop {
+  position: absolute;
+  width: 100rpx;
+  height: 100rpx;
+  background: radial-gradient(ellipse, #2C3E50 0%, transparent 70%);
+  border-radius: 50%;
+  filter: blur(10rpx);
+  transition: all 0.5s ease;
+}
+
+.ink-ripple {
+  position: absolute;
+  width: 180rpx;
+  height: 180rpx;
+  border: 2rpx solid rgba(44, 62, 80, 0.2);
+  border-radius: 50%;
+  transition: all 0.5s ease;
+}
+
+.progress-text {
+  position: relative;
+  z-index: 1;
+  font-size: 36rpx;
+  color: #2C3E50;
+  font-family: Georgia, serif;
+}
+
+.progress-desc {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20rpx;
+}
+
+.desc-item {
+  font-size: 24rpx;
+  color: #718096;
+}
+
+.desc-divider {
+  font-size: 24rpx;
+  color: #CBD5E0;
+}
+
+/* 古籍风格入口 */
+.mode-entrances {
+  display: flex;
+  flex-direction: column;
+  gap: 30rpx;
+  margin-bottom: 40rpx;
+}
+
+.entrance-scroll {
+  display: flex;
+  align-items: stretch;
+  background: #FDFCF8;
+  border-radius: 4rpx;
+  box-shadow: 0 2rpx 8rpx rgba(74, 54, 44, 0.08);
+  overflow: hidden;
+  transition: all 0.2s ease;
+}
+
+.entrance-scroll:active {
+  transform: translateY(2rpx);
+  box-shadow: 0 1rpx 4rpx rgba(74, 54, 44, 0.06);
+}
+
+.scroll-ribbon {
+  width: 8rpx;
+  background: #A0522D;
+}
+
+.entrance-scroll.review-scroll .scroll-ribbon {
+  background: #7D9B76;
+}
+
+.scroll-body {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  padding: 35rpx 30rpx;
+}
+
+.scroll-icon {
+  font-size: 44rpx;
+  margin-right: 25rpx;
+  opacity: 0.7;
+}
+
+.scroll-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.scroll-title {
+  font-size: 32rpx;
+  color: #2C3E50;
+  font-family: "STXingkai", "KaiTi", cursive;
+  margin-bottom: 8rpx;
+}
+
+.scroll-desc {
+  font-size: 24rpx;
+  color: #718096;
+  font-style: italic;
+}
+
+.scroll-badge {
+  min-width: 44rpx;
+  height: 44rpx;
+  background: #A0522D;
+  color: #FDFCF8;
+  font-size: 22rpx;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: Georgia, serif;
+}
+
+.entrance-scroll.review-scroll .scroll-badge {
+  background: #7D9B76;
+}
+
+.scroll-end {
+  width: 30rpx;
+  background: linear-gradient(180deg, #E8DCC8 0%, #D4C4A8 100%);
+}
+
+/* 今日足迹 */
+.footprints {
+  background: rgba(253, 252, 248, 0.6);
+  border-radius: 8rpx;
+  padding: 30rpx;
+}
+
+.footprints-label {
+  margin-bottom: 20rpx;
+}
+
+.label-text {
+  font-size: 24rpx;
+  color: #A0522D;
+  font-family: "STXingkai", "KaiTi", cursive;
+}
+
+.footprints-content {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20rpx;
+}
+
+.footprint-item {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  padding: 15rpx 20rpx;
+  background: #FDFCF8;
+  border-radius: 4rpx;
+}
+
+.footprint-mark {
+  font-size: 24rpx;
+  color: #A0522D;
+}
+
+.footprint-text {
+  font-size: 24rpx;
+  color: #4A5568;
+}
+
+.bottom-space {
+  height: 60rpx;
+}
+
+/* 搜索结果弹窗 */
+.dialog-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.search-result-dialog {
+  background: #FDFCF8;
+  width: 85%;
+  max-height: 70vh;
+  border-radius: 12rpx;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.dialog-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 25rpx 30rpx;
+  border-bottom: 1rpx solid rgba(160, 82, 45, 0.1);
+}
+
+.dialog-title {
+  font-size: 32rpx;
+  color: #2C3E50;
+  font-weight: 500;
+}
+
+.dialog-close {
+  width: 50rpx;
+  height: 50rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 40rpx;
+  color: #718096;
+  line-height: 1;
+}
+
+.dialog-content {
+  flex: 1;
+  padding: 30rpx;
+  overflow-y: auto;
+}
+
+.dialog-loading {
+  padding: 60rpx 30rpx;
+  text-align: center;
+  font-size: 28rpx;
+  color: #718096;
+}
+
+/* 搜索结果内容 */
+.result-word {
+  text-align: center;
+  margin-bottom: 30rpx;
+  padding-bottom: 20rpx;
+  border-bottom: 1rpx solid rgba(160, 82, 45, 0.1);
+}
+
+.word-text {
+  display: block;
+  font-size: 48rpx;
+  color: #2C3E50;
+  font-weight: 500;
+  margin-bottom: 10rpx;
+}
+
+.word-phonetic {
+  font-size: 28rpx;
+  color: #A0522D;
+}
+
+.result-section {
+  margin-bottom: 30rpx;
+}
+
+.section-divider {
+  display: flex;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+
+.divider-line {
+  flex: 1;
+  height: 1rpx;
+  background: rgba(160, 82, 45, 0.2);
+}
+
+.divider-text {
+  padding: 0 20rpx;
+  font-size: 26rpx;
+  color: #A0522D;
+  font-family: "STXingkai", "KaiTi", cursive;
+}
+
+.meaning-text {
+  font-size: 30rpx;
+  color: #2C3E50;
+  line-height: 1.6;
+}
+
+.example-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+}
+
+.example-item {
+  padding: 20rpx;
+  background: rgba(160, 82, 45, 0.05);
+  border-radius: 8rpx;
+}
+
+.example-en {
+  display: block;
+  font-size: 28rpx;
+  color: #2C3E50;
+  margin-bottom: 8rpx;
+  line-height: 1.5;
+}
+
+.example-cn {
+  display: block;
+  font-size: 26rpx;
+  color: #718096;
+  line-height: 1.5;
+}
+
+.result-empty {
+  text-align: center;
+  padding: 40rpx 0;
+}
+
+.result-empty text {
+  font-size: 28rpx;
+  color: #718096;
+}

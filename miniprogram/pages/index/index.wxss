@@ -1,0 +1,565 @@
+.container {
+  min-height: 100vh;
+  background-color: #F7F5F0;
+  background-image: 
+    radial-gradient(ellipse at 20% 30%, rgba(139, 90, 43, 0.03) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 70%, rgba(160, 82, 45, 0.02) 0%, transparent 50%),
+    linear-gradient(180deg, rgba(0,0,0,0.01) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 100% 4rpx;
+  padding: 40rpx 30rpx;
+  padding-bottom: 60rpx;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* 墨迹装饰 */
+.ink-splash {
+  position: absolute;
+  width: 120rpx;
+  height: 120rpx;
+  background: radial-gradient(ellipse, rgba(44, 62, 80, 0.06) 0%, transparent 70%);
+  border-radius: 50%;
+  filter: blur(20rpx);
+  pointer-events: none;
+}
+
+/* 诗意头部 */
+.poetic-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 50rpx;
+  padding: 0 10rpx;
+}
+
+.greeting-section {
+  display: flex;
+  flex-direction: column;
+}
+
+.greeting-time {
+  font-size: 24rpx;
+  color: #A0AEC0;
+  font-style: italic;
+  margin-bottom: 10rpx;
+}
+
+.greeting-verse {
+  font-family: "STXingkai", "KaiTi", cursive;
+  font-size: 40rpx;
+  color: #2C3E50;
+  line-height: 1.4;
+  max-width: 400rpx;
+}
+
+.date-section {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.lunar-date {
+  font-size: 22rpx;
+  color: #A0522D;
+  font-family: "STXingkai", "KaiTi", cursive;
+  margin-bottom: 6rpx;
+}
+
+.solar-date {
+  font-size: 24rpx;
+  color: #718096;
+}
+
+/* 今日偶遇的句子 */
+.daily-encounter {
+  margin-bottom: 50rpx;
+}
+
+.encounter-label {
+  display: flex;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+
+.label-text {
+  font-size: 24rpx;
+  color: #A0522D;
+  font-family: "STXingkai", "KaiTi", cursive;
+  margin-right: 20rpx;
+}
+
+.label-line {
+  flex: 1;
+  height: 1rpx;
+  background: linear-gradient(90deg, #A0522D 0%, transparent 100%);
+  opacity: 0.3;
+}
+
+.encounter-content {
+  background: #FDFCF8;
+  border-radius: 4rpx 12rpx 8rpx 16rpx;
+  padding: 40rpx 35rpx;
+  box-shadow: 0 2rpx 8rpx rgba(74, 54, 44, 0.08);
+  position: relative;
+}
+
+.encounter-content::before {
+  content: '';
+  position: absolute;
+  top: -2rpx;
+  left: 10%;
+  right: 5%;
+  height: 2rpx;
+  background: linear-gradient(90deg, 
+    transparent 0%, 
+    rgba(139, 90, 43, 0.1) 20%, 
+    rgba(139, 90, 43, 0.15) 50%, 
+    rgba(139, 90, 43, 0.1) 80%, 
+    transparent 100%
+  );
+}
+
+.encounter-en {
+  display: block;
+  font-size: 32rpx;
+  color: #2C3E50;
+  line-height: 1.7;
+  margin-bottom: 20rpx;
+  font-family: Georgia, serif;
+  letter-spacing: 1rpx;
+}
+
+.encounter-cn {
+  display: block;
+  font-size: 28rpx;
+  color: #4A5568;
+  line-height: 1.6;
+  margin-bottom: 25rpx;
+  font-style: italic;
+}
+
+.encounter-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.encounter-source {
+  font-size: 22rpx;
+  color: #A0AEC0;
+}
+
+.encounter-time {
+  font-size: 20rpx;
+  color: #CBD5E0;
+}
+
+/* 记忆花园 */
+.memory-garden {
+  margin-bottom: 50rpx;
+}
+
+.garden-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25rpx;
+}
+
+.label-hint {
+  font-size: 22rpx;
+  color: #A0AEC0;
+  font-style: italic;
+}
+
+.garden-visual {
+  height: 200rpx;
+  background: linear-gradient(180deg, #F5F1E8 0%, #EDE8D8 100%);
+  border-radius: 8rpx;
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 25rpx;
+}
+
+.garden-soil {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 40rpx;
+  background: linear-gradient(180deg, #D4C4A8 0%, #C4B498 100%);
+}
+
+.plant-item {
+  position: absolute;
+  width: 40rpx;
+  height: 100rpx;
+  bottom: 40rpx;
+}
+
+.plant-stem {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 3rpx;
+  height: 60%;
+  background: #7D9B76;
+  transform: translateX(-50%);
+  border-radius: 2rpx;
+}
+
+.plant-leaf {
+  position: absolute;
+  width: 16rpx;
+  height: 10rpx;
+  background: #8FBC8F;
+  border-radius: 50%;
+}
+
+.leaf-left {
+  left: 2rpx;
+  top: 30%;
+  transform: rotate(-30deg);
+}
+
+.leaf-right {
+  right: 2rpx;
+  top: 50%;
+  transform: rotate(30deg);
+}
+
+.plant-flower {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 20rpx;
+  height: 20rpx;
+  background: #FFB7C5;
+  border-radius: 50%;
+  box-shadow: 0 0 10rpx rgba(255, 183, 197, 0.5);
+}
+
+.plant-item.blooming .plant-stem {
+  background: #6B8E6B;
+  height: 80%;
+}
+
+.plant-item.growing .plant-stem {
+  background: #7D9B76;
+  height: 50%;
+}
+
+.plant-item.withering .plant-stem {
+  background: #B8A88A;
+  height: 40%;
+}
+
+.plant-item.withering .plant-leaf {
+  background: #C4B498;
+}
+
+.garden-stats {
+  display: flex;
+  justify-content: center;
+  gap: 40rpx;
+}
+
+.stat-bloom, .stat-grow, .stat-wither {
+  display: flex;
+  align-items: center;
+  gap: 10rpx;
+}
+
+.stat-dot {
+  width: 12rpx;
+  height: 12rpx;
+  border-radius: 50%;
+}
+
+.stat-dot.bloom {
+  background: #FFB7C5;
+  box-shadow: 0 0 6rpx rgba(255, 183, 197, 0.6);
+}
+
+.stat-dot.grow {
+  background: #8FBC8F;
+}
+
+.stat-dot.wither {
+  background: #C4B498;
+}
+
+.stat-text {
+  font-size: 22rpx;
+  color: #718096;
+}
+
+/* 语言幽灵 */
+.ghost-words {
+  margin-bottom: 50rpx;
+}
+
+.ghost-label {
+  margin-bottom: 20rpx;
+}
+
+.ghost-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20rpx;
+  padding: 20rpx 0;
+}
+
+.ghost-item {
+  padding: 15rpx 25rpx;
+  background: rgba(253, 252, 248, 0.6);
+  border: 1rpx solid rgba(160, 82, 45, 0.15);
+  border-radius: 4rpx 12rpx 8rpx 16rpx;
+  transition: all 0.3s ease;
+}
+
+.ghost-item:active {
+  background: #FDFCF8;
+  transform: scale(1.05);
+}
+
+.ghost-word {
+  font-size: 28rpx;
+  color: #4A5568;
+  font-family: Georgia, serif;
+}
+
+.ghost-hint {
+  display: block;
+  font-size: 20rpx;
+  color: #A0AEC0;
+  margin-top: 6rpx;
+}
+
+/* 入口信封 */
+.entrance-section {
+  display: flex;
+  flex-direction: column;
+  gap: 25rpx;
+}
+
+.entrance-card {
+  background: #FDFCF8;
+  border-radius: 4rpx 16rpx 12rpx 20rpx;
+  position: relative;
+  box-shadow: 0 2rpx 8rpx rgba(74, 54, 44, 0.08);
+  overflow: hidden;
+  transition: all 0.2s ease;
+}
+
+.entrance-card:active {
+  transform: translateY(2rpx);
+  box-shadow: 0 1rpx 4rpx rgba(74, 54, 44, 0.06);
+}
+
+.entrance-card.learn {
+  border-left: 4rpx solid #A0522D;
+}
+
+.entrance-card.review {
+  border-left: 4rpx solid #7D9B76;
+}
+
+.entrance-card.dialogue {
+  border-left: 4rpx solid #5D6D7E;
+}
+
+.envelope-flap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 8rpx;
+  background: linear-gradient(90deg, 
+    transparent 0%, 
+    rgba(139, 90, 43, 0.08) 20%, 
+    rgba(139, 90, 43, 0.12) 50%, 
+    rgba(139, 90, 43, 0.08) 80%, 
+    transparent 100%
+  );
+}
+
+.envelope-content {
+  display: flex;
+  align-items: center;
+  padding: 35rpx 30rpx;
+  position: relative;
+}
+
+.entrance-icon {
+  font-size: 40rpx;
+  margin-right: 25rpx;
+  opacity: 0.7;
+}
+
+.entrance-text {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.entrance-title {
+  font-size: 32rpx;
+  color: #2C3E50;
+  font-family: "STXingkai", "KaiTi", cursive;
+  margin-bottom: 8rpx;
+}
+
+.entrance-desc {
+  font-size: 24rpx;
+  color: #718096;
+  font-style: italic;
+}
+
+.entrance-seal {
+  position: absolute;
+  right: 30rpx;
+  top: 50%;
+  transform: translateY(-50%) rotate(-5deg);
+  padding: 8rpx 16rpx;
+  background: #F5F1E8;
+  border: 2rpx solid #A0522D;
+  border-radius: 4rpx;
+}
+
+.seal-text {
+  font-size: 20rpx;
+  color: #A0522D;
+  font-family: "STXingkai", "KaiTi", cursive;
+}
+
+.entrance-badge {
+  position: absolute;
+  right: 30rpx;
+  top: 50%;
+  transform: translateY(-50%);
+  min-width: 40rpx;
+  height: 40rpx;
+  background: #A0522D;
+  color: #FDFCF8;
+  font-size: 22rpx;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: Georgia, serif;
+}
+
+.bottom-space {
+  height: 60rpx;
+}
+
+/* 欢迎手写信 */
+.welcome-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(44, 62, 80, 0.7);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  backdrop-filter: blur(8rpx);
+}
+
+.letter-dialog {
+  background: #FDFCF8;
+  width: 85%;
+  max-width: 600rpx;
+  border-radius: 4rpx 12rpx 8rpx 16rpx;
+  padding: 50rpx 40rpx;
+  position: relative;
+  box-shadow: 0 20rpx 60rpx rgba(44, 62, 80, 0.3);
+}
+
+.letter-wax {
+  position: absolute;
+  top: -30rpx;
+  right: 40rpx;
+  width: 60rpx;
+  height: 60rpx;
+  background: #A0522D;
+  border-radius: 50%;
+  box-shadow: 0 4rpx 12rpx rgba(160, 82, 45, 0.4);
+}
+
+.letter-wax::after {
+  content: '✦';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: #FDFCF8;
+  font-size: 28rpx;
+}
+
+.letter-header {
+  text-align: right;
+  margin-bottom: 30rpx;
+  border-bottom: 1rpx solid #E8DCC8;
+  padding-bottom: 20rpx;
+}
+
+.letter-date {
+  font-size: 24rpx;
+  color: #A0AEC0;
+  font-style: italic;
+}
+
+.letter-body {
+  margin-bottom: 40rpx;
+}
+
+.letter-greeting {
+  display: block;
+  font-size: 32rpx;
+  color: #2C3E50;
+  font-family: "STXingkai", "KaiTi", cursive;
+  margin-bottom: 25rpx;
+}
+
+.letter-content {
+  display: block;
+  font-size: 28rpx;
+  color: #4A5568;
+  line-height: 1.9;
+  margin-bottom: 20rpx;
+  text-indent: 2em;
+}
+
+.letter-signature {
+  display: block;
+  text-align: right;
+  font-size: 26rpx;
+  color: #718096;
+  font-family: "STXingkai", "KaiTi", cursive;
+  margin-top: 30rpx;
+}
+
+.letter-actions {
+  display: flex;
+  justify-content: center;
+}
+
+.letter-btn {
+  background: #2C3E50;
+  color: #FDFCF8;
+  padding: 25rpx 60rpx;
+  border-radius: 255rpx 15rpx 225rpx 15rpx / 15rpx 225rpx 15rpx 255rpx;
+  font-size: 30rpx;
+  font-family: "STXingkai", "KaiTi", cursive;
+  box-shadow: 2rpx 4rpx 8rpx rgba(44, 62, 80, 0.2);
+}
+
+.letter-btn:active {
+  transform: translate(1rpx, 2rpx);
+  box-shadow: 1rpx 2rpx 4rpx rgba(44, 62, 80, 0.2);
+}

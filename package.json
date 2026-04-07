@@ -1,0 +1,30 @@
+{
+  "name": "ai-language-learning",
+  "version": "2.0.0",
+  "description": "基于微信小程序的AI辅助外语学习系统",
+  "main": "app.js",
+  "scripts": {
+    "test": "jest",
+    "test:unit": "jest tests/unit",
+    "test:integration": "jest tests/integration",
+    "test:coverage": "jest --coverage",
+    "test:watch": "jest --watch"
+  },
+  "keywords": [
+    "微信小程序",
+    "AI学习",
+    "外语学习",
+    "间隔重复",
+    "SRS"
+  ],
+  "author": "梁高观",
+  "license": "MIT",
+  "devDependencies": {
+    "jest": "^29.7.0",
+    "miniprogram-api-promise": "^1.0.4",
+    "sharp": "^0.34.5"
+  },
+  "dependencies": {
+    "wx-server-sdk": "^3.0.1"
+  }
+}

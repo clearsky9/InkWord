@@ -1,0 +1,64 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/study/study",
+    "pages/learn-mode/learn-mode",
+    "pages/review-mode/review-mode",
+    "pages/wordbook/wordbook",
+    "pages/ai-assistant/ai-assistant",
+    "pages/profile/profile",
+    "pages/settings/settings",
+    "pages/report/report"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#F7F5F0",
+    "navigationBarTextStyle": "black",
+    "navigationBarTitleText": ""
+  },
+  "tabBar": {
+    "color": "#718096",
+    "selectedColor": "#A0522D",
+    "backgroundColor": "#FDFCF8",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页",
+        "iconPath": "images/tabbar/home.png",
+        "selectedIconPath": "images/tabbar/home_selected.png"
+      },
+      {
+        "pagePath": "pages/study/study",
+        "text": "学习",
+        "iconPath": "images/tabbar/study.png",
+        "selectedIconPath": "images/tabbar/study_selected.png"
+      },
+      {
+        "pagePath": "pages/wordbook/wordbook",
+        "text": "词卷",
+        "iconPath": "images/tabbar/wordbook.png",
+        "selectedIconPath": "images/tabbar/wordbook_selected.png"
+      },
+      {
+        "pagePath": "pages/ai-assistant/ai-assistant",
+        "text": "对话",
+        "iconPath": "images/tabbar/ai.png",
+        "selectedIconPath": "images/tabbar/ai_selected.png"
+      },
+      {
+        "pagePath": "pages/profile/profile",
+        "text": "我的",
+        "iconPath": "images/tabbar/profile.png",
+        "selectedIconPath": "images/tabbar/profile_selected.png"
+      }
+    ]
+  },
+  "sitemapLocation": "sitemap.json",
+  "plugins": {
+    "WechatSI": {
+      "version": "0.3.5",
+      "provider": "wx069ba97219f66d99"
+    }
+  }
+}

@@ -1,0 +1,99 @@
+/* ============================================
+   反主流设计语言 - 变量系统
+   手作数字感 · 诗意界面 · 触感美学
+   ============================================ */
+
+/* 纸张色系 - 旧报纸、羊皮纸质感 */
+:root {
+  /* 基础纸张 */
+  --paper-white: #FDFCF8;
+  --paper-cream: #F5F1E8;
+  --paper-aged: #EDE8D8;
+  --paper-yellow: #E8DCC8;
+  
+  /* 墨水色系 */
+  --ink-primary: #2C3E50;
+  --ink-secondary: #4A5568;
+  --ink-tertiary: #718096;
+  --ink-muted: #A0AEC0;
+  --ink-light: #CBD5E0;
+  
+  /* 氧化铁红 - 强调色 */
+  --oxide-red: #A0522D;
+  --oxide-light: #C17F59;
+  --oxide-dark: #8B4513;
+  
+  /* 墨水蓝 - 辅助强调 */
+  --ink-blue: #34495E;
+  --ink-blue-light: #5D6D7E;
+  
+  /* 背景色 */
+  --bg-primary: #F7F5F0;
+  --bg-secondary: #EDE8D8;
+  --bg-card: #FDFCF8;
+  
+  /* 文字色 */
+  --text-primary: #2C3E50;
+  --text-secondary: #4A5568;
+  --text-muted: #718096;
+  --text-inverse: #FDFCF8;
+  
+  /* 字体系统 - 中西文混排 */
+  --font-display: "Noto Serif SC", "Songti SC", "SimSun", serif;
+  --font-body: -apple-system, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --font-handwritten: "STXingkai", "KaiTi", "STKaiti", cursive;
+  --font-mono: "SF Mono", "Monaco", "Inconsolata", "Fira Code", monospace;
+  
+  /* 阴影 - 柔和的纸张阴影 */
+  --shadow-paper: 0 2rpx 8rpx rgba(74, 54, 44, 0.08);
+  --shadow-card: 0 4rpx 16rpx rgba(74, 54, 44, 0.1);
+  --shadow-float: 0 8rpx 32rpx rgba(74, 54, 44, 0.12);
+  
+  /* 间距 */
+  --space-xs: 10rpx;
+  --space-sm: 20rpx;
+  --space-md: 30rpx;
+  --space-lg: 40rpx;
+  --space-xl: 60rpx;
+  
+  /* 圆角 - 不规则手撕感 */
+  --radius-sm: 4rpx;
+  --radius-md: 8rpx;
+  --radius-lg: 12rpx;
+  --radius-hand: 255rpx 15rpx 225rpx 15rpx / 15rpx 225rpx 15rpx 255rpx;
+}
+
+/* 微信小程序 page 选择器变量 */
+page {
+  --paper-white: #FDFCF8;
+  --paper-cream: #F5F1E8;
+  --paper-aged: #EDE8D8;
+  --paper-yellow: #E8DCC8;
+  
+  --ink-primary: #2C3E50;
+  --ink-secondary: #4A5568;
+  --ink-tertiary: #718096;
+  --ink-muted: #A0AEC0;
+  --ink-light: #CBD5E0;
+  
+  --oxide-red: #A0522D;
+  --oxide-light: #C17F59;
+  --oxide-dark: #8B4513;
+  
+  --ink-blue: #34495E;
+  --ink-blue-light: #5D6D7E;
+  
+  --bg-primary: #F7F5F0;
+  --bg-secondary: #EDE8D8;
+  --bg-card: #FDFCF8;
+  
+  --text-primary: #2C3E50;
+  --text-secondary: #4A5568;
+  --text-muted: #718096;
+  --text-inverse: #FDFCF8;
+  
+  --font-display: "Noto Serif SC", "Songti SC", "SimSun", serif;
+  --font-body: -apple-system, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --font-handwritten: "STXingkai", "KaiTi", "STKaiti", cursive;
+  --font-mono: "SF Mono", "Monaco", "Inconsolata", "Fira Code", monospace;
+}

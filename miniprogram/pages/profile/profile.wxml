@@ -1,0 +1,165 @@
+<view class="container">
+  <!-- 未登录状态 -->
+  <view wx:if="{{showLoginTip}}" class="profile-header login-header" bindtap="handleLogin">
+    <view class="avatar avatar-default">
+      <text class="avatar-text">?</text>
+    </view>
+    <view class="user-info">
+      <text class="nickname">点击登录</text>
+      <text class="user-level">登录后可同步学习数据</text>
+    </view>
+  </view>
+
+  <!-- 已登录状态 -->
+  <view wx:else class="profile-header">
+    <view class="avatar">
+      <image wx:if="{{userInfo.avatar}}" class="avatar-image" src="{{userInfo.avatar}}" mode="aspectFill"></image>
+      <text wx:else class="avatar-text">{{userInfo.nickname ? userInfo.nickname[0] : '学'}}</text>
+    </view>
+    <view class="user-info">
+      <view class="nickname-row" bindtap="editNickname">
+        <text class="nickname">{{userInfo.nickname}}</text>
+        <text class="edit-icon">✎</text>
+      </view>
+      <text class="user-level">{{levelText}} · Lv.{{userLevel}}</text>
+    </view>
+    <view class="logout-btn" bindtap="handleLogout">
+      <text>退出</text>
+    </view>
+  </view>
+
+  <view class="stats-section">
+    <view class="stats-title">学习统计</view>
+    <view class="stats-grid">
+      <view class="stat-card">
+        <text class="stat-value">{{stats.totalWords}}</text>
+        <text class="stat-name">总单词数</text>
+      </view>
+      <view class="stat-card">
+        <text class="stat-value">{{stats.masteredWords}}</text>
+        <text class="stat-name">已掌握</text>
+      </view>
+      <view class="stat-card">
+        <text class="stat-value">{{stats.streakDays}}</text>
+        <text class="stat-name">连续天数</text>
+      </view>
+      <view class="stat-card">
+        <text class="stat-value">{{stats.totalDialogues}}</text>
+        <text class="stat-name">对话次数</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="recommend-section" wx:if="{{recommendations.length > 0}}">
+    <view class="section-title">智能推荐</view>
+    <view class="recommend-list">
+      <view 
+        wx:for="{{recommendations}}" 
+        wx:key="title" 
+        class="recommend-item"
+        bindtap="handleRecommendation"
+        data-action="{{item.action}}"
+      >
+        <view class="recommend-icon">{{item.icon}}</view>
+        <view class="recommend-content">
+          <text class="recommend-title">{{item.title}}</text>
+          <text class="recommend-desc">{{item.desc}}</text>
+        </view>
+        <text class="recommend-arrow">></text>
+      </view>
+    </view>
+  </view>
+
+  <view class="progress-section">
+    <view class="section-title">本周学习进度</view>
+    <view class="week-chart">
+      <view wx:for="{{weekData}}" wx:key="day" class="day-column">
+        <view class="day-bar" style="height: {{item.percent}}%"></view>
+        <text class="day-label">{{item.day}}</text>
+      </view>
+    </view>
+    <view class="view-report" bindtap="goToReport" data-type="weekly">
+      <text>查看详细报告 ></text>
+    </view>
+  </view>
+
+  <view class="report-entry">
+    <view class="report-item" bindtap="goToReport" data-type="daily">
+      <view class="report-icon">◈</view>
+      <text class="report-name">日报</text>
+    </view>
+    <view class="report-item" bindtap="goToReport" data-type="weekly">
+      <view class="report-icon">◉</view>
+      <text class="report-name">周报</text>
+    </view>
+    <view class="report-item" bindtap="goToReport" data-type="monthly">
+      <view class="report-icon">◎</view>
+      <text class="report-name">月报</text>
+    </view>
+  </view>
+
+  <view class="menu-section">
+    <view class="menu-item" bindtap="goToSettings">
+      <view class="menu-icon">⚙</view>
+      <text class="menu-text">学习设置</text>
+      <text class="menu-arrow">></text>
+    </view>
+    <view class="menu-item" bindtap="showWordbooks">
+      <view class="menu-icon">✦</view>
+      <text class="menu-text">我的词库</text>
+      <text class="menu-arrow">></text>
+    </view>
+    <view class="menu-item" bindtap="showHistory">
+      <view class="menu-icon">◆</view>
+      <text class="menu-text">学习历史</text>
+      <text class="menu-arrow">></text>
+    </view>
+    <view class="menu-item" bindtap="showFeedback">
+      <view class="menu-icon">❋</view>
+      <text class="menu-text">意见反馈</text>
+      <text class="menu-arrow">></text>
+    </view>
+    <view class="menu-item" bindtap="showAbout">
+      <view class="menu-icon">◊</view>
+      <text class="menu-text">关于我们</text>
+      <text class="menu-arrow">></text>
+    </view>
+  </view>
+
+  <view class="goal-section">
+    <view class="section-title">今日目标</view>
+    <view class="goal-item">
+      <text class="goal-label">每日单词目标</text>
+      <text class="goal-value">{{dailyGoal}}个</text>
+    </view>
+    <view class="goal-progress">
+      <view class="progress-bar">
+        <view class="progress-fill" style="width: {{todayProgress}}%"></view>
+      </view>
+      <text class="progress-text">{{todayLearned}}/{{dailyGoal}}</text>
+    </view>
+  </view>
+
+  <!-- 编辑昵称弹窗 -->
+  <view wx:if="{{showNicknameModal}}" class="modal-overlay" bindtap="hideNicknameModal">
+    <view class="modal-content" catchtap="">
+      <view class="modal-header">
+        <text class="modal-title">修改昵称</text>
+      </view>
+      <view class="modal-body">
+        <input 
+          class="nickname-input" 
+          type="text" 
+          placeholder="请输入昵称" 
+          value="{{tempNickname}}"
+          maxlength="20"
+          bindinput="onNicknameInput"
+        />
+      </view>
+      <view class="modal-footer">
+        <view class="modal-btn cancel" bindtap="hideNicknameModal">取消</view>
+        <view class="modal-btn confirm" bindtap="saveNickname">保存</view>
+      </view>
+    </view>
+  </view>
+</view>

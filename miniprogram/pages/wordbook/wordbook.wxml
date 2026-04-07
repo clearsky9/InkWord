@@ -1,0 +1,105 @@
+<view class="container">
+  <view class="header">
+    <text class="title">单词本</text>
+    <view class="header-actions">
+      <button class="add-btn" bindtap="showImportDialog">+ 导入</button>
+    </view>
+  </view>
+
+  <view class="wordbook-list">
+    <view class="wordbook-item" wx:for="{{wordbooks}}" wx:key="id">
+      <view class="wordbook-left" bindtap="toggleWordbook" data-id="{{item.id}}">
+        <view class="wordbook-icon {{item.type}}">{{item.icon}}</view>
+        <view class="wordbook-info">
+          <text class="wordbook-name">{{item.name}}</text>
+          <text class="wordbook-desc">云数据库词本</text>
+          <view class="wordbook-stats">
+            <text class="stat">总词数: {{item.totalCount}}</text>
+          </view>
+        </view>
+        <view class="wordbook-arrow {{expandedWordbookId === item.id ? 'expanded' : ''}}">▼</view>
+      </view>
+      <button class="delete-btn" catchtap="deleteWordbook" data-id="{{item.id}}">删除</button>
+    </view>
+    
+    <view class="wordbook-expand-container" wx:for="{{wordbooks}}" wx:key="id" wx:if="{{expandedWordbookId === item.id}}">
+      <view class="search-box">
+        <input 
+          class="search-input" 
+          placeholder="搜索单词" 
+          value="{{searchKeyword}}"
+          bindinput="onSearchInput"
+        />
+      </view>
+
+      <view class="word-list">
+        <block wx:for="{{displayWords}}" wx:key="index">
+          <view class="word-item" bindtap="toggleDetail" data-index="{{index}}">
+            <view class="word-header">
+              <view class="word-main">
+                <text class="word">{{item.word}}</text>
+                <text class="phonetic">{{item.phonetic}}</text>
+              </view>
+              <view class="word-right">
+                <view class="mastery-badge mastery-{{item.masteryLevel || 0}}">
+                  {{masteryLabels[item.masteryLevel || 0]}}
+                </view>
+                <button class="speak-btn" catchtap="speakWord" data-word="{{item.word}}">♪</button>
+              </view>
+            </view>
+            
+            <view class="word-meaning">
+              <text>{{item.meaning}}</text>
+            </view>
+            
+            <view wx:if="{{item.showDetail}}" class="word-detail">
+              <view class="detail-item" wx:if="{{item.example}}">
+                <text class="detail-label">例句：</text>
+                <text class="detail-content">{{item.example}}</text>
+              </view>
+              <view wx:if="{{item.exampleTranslation}}" class="detail-item">
+                <text class="detail-label">翻译：</text>
+                <text class="detail-content translation">{{item.exampleTranslation}}</text>
+              </view>
+            </view>
+          </view>
+        </block>
+        <view wx:if="{{filteredWords.length === 0}}" class="empty">
+          <text class="empty-text">暂无单词</text>
+        </view>
+      </view>
+      
+      <view wx:if="{{totalPages > 1}}" class="pagination">
+        <button class="page-btn {{currentPage === 1 ? 'disabled' : ''}}" bindtap="prevPage">上一页</button>
+        <text class="page-info">{{currentPage}} / {{totalPages}}</text>
+        <button class="page-btn {{currentPage === totalPages ? 'disabled' : ''}}" bindtap="nextPage">下一页</button>
+      </view>
+    </view>
+
+    <view wx:if="{{wordbooks.length === 0 && !isLoading}}" class="empty-tip">
+      <text class="empty-text">暂无单词本</text>
+      <text class="empty-desc">点击导入按钮添加词本到云数据库</text>
+    </view>
+  </view>
+
+  <view wx:if="{{showImportDialog}}" class="dialog-overlay" bindtap="hideImportDialog">
+    <view class="dialog" catchtap="stopPropagation">
+      <text class="dialog-title">导入词本</text>
+      <view class="import-list">
+        <view class="import-item" wx:for="{{importOptions}}" wx:key="type">
+          <view class="import-info">
+            <text class="import-name">{{item.name}}</text>
+            <text class="import-desc">{{item.description}}</text>
+            <text class="import-count">{{item.count}}个单词</text>
+          </view>
+          <view class="import-actions">
+            <button class="btn small-btn cloud-btn" bindtap="importWordbook" data-type="{{item.type}}">导入云端</button>
+          </view>
+        </view>
+      </view>
+      <view class="dialog-buttons">
+        <button class="btn cancel-btn" bindtap="hideImportDialog">关闭</button>
+      </view>
+    </view>
+  </view>
+</view>

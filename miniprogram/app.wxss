@@ -1,0 +1,334 @@
+@import './styles/variables.wxss';
+
+page {
+  background-color: var(--bg-primary);
+  font-family: var(--font-body);
+  font-size: 28rpx;
+  color: var(--text-primary);
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 纸张纹理背景 */
+.container {
+  min-height: 100vh;
+  background-color: var(--bg-primary);
+  background-image: 
+    radial-gradient(ellipse at 20% 30%, rgba(139, 90, 43, 0.03) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 70%, rgba(160, 82, 45, 0.02) 0%, transparent 50%),
+    linear-gradient(180deg, rgba(0,0,0,0.01) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 100% 4rpx;
+}
+
+/* 墨水色调系统 */
+.ink-primary { color: var(--ink-primary); }
+.ink-secondary { color: var(--ink-secondary); }
+.ink-tertiary { color: var(--ink-tertiary); }
+.ink-muted { color: var(--ink-muted); }
+
+/* 氧化铁红强调 */
+.oxide-red { color: var(--oxide-red); }
+.oxide-bg { background-color: var(--oxide-red); }
+
+/* 旧报纸黄 */
+.paper-yellow { color: var(--paper-yellow); }
+.paper-bg { background-color: var(--paper-yellow); }
+
+/* 墨水蓝 */
+.ink-blue { color: var(--ink-blue); }
+.ink-blue-bg { background-color: var(--ink-blue); }
+
+/* 手写风格卡片 - 不规则边缘 */
+.paper-card {
+  background: var(--paper-white);
+  border-radius: 4rpx 12rpx 8rpx 16rpx;
+  padding: 35rpx 30rpx;
+  margin-bottom: 25rpx;
+  box-shadow: 
+    0 2rpx 8rpx rgba(74, 54, 44, 0.08),
+    0 1rpx 2rpx rgba(74, 54, 44, 0.05),
+    inset 0 1rpx 0 rgba(255,255,255,0.8);
+  position: relative;
+}
+
+.paper-card::before {
+  content: '';
+  position: absolute;
+  top: -2rpx;
+  left: 10%;
+  right: 5%;
+  height: 2rpx;
+  background: linear-gradient(90deg, 
+    transparent 0%, 
+    rgba(139, 90, 43, 0.1) 20%, 
+    rgba(139, 90, 43, 0.15) 50%, 
+    rgba(139, 90, 43, 0.1) 80%, 
+    transparent 100%
+  );
+}
+
+/* 手撕边缘效果 */
+.torn-edge {
+  position: relative;
+}
+
+.torn-edge::after {
+  content: '';
+  position: absolute;
+  bottom: -8rpx;
+  left: 0;
+  right: 0;
+  height: 8rpx;
+  background: linear-gradient(135deg, 
+    var(--paper-white) 25%, transparent 25%
+  ),
+  linear-gradient(225deg, var(--paper-white) 25%, transparent 25%);
+  background-size: 16rpx 16rpx;
+  background-position: bottom;
+}
+
+/* 墨迹装饰 */
+.ink-splash {
+  position: absolute;
+  width: 120rpx;
+  height: 120rpx;
+  background: radial-gradient(ellipse, rgba(44, 62, 80, 0.06) 0%, transparent 70%);
+  border-radius: 50%;
+  filter: blur(20rpx);
+  pointer-events: none;
+}
+
+/* 手写按钮 */
+.btn-handwritten {
+  background: var(--paper-white);
+  color: var(--ink-primary);
+  border: 2rpx solid var(--ink-muted);
+  border-radius: 255rpx 15rpx 225rpx 15rpx / 15rpx 225rpx 15rpx 255rpx;
+  padding: 22rpx 45rpx;
+  font-family: var(--font-handwritten);
+  font-size: 30rpx;
+  text-align: center;
+  box-shadow: 2rpx 3rpx 0 rgba(74, 54, 44, 0.1);
+  transition: all 0.2s ease;
+}
+
+.btn-handwritten:active {
+  transform: translate(1rpx, 2rpx);
+  box-shadow: 1rpx 1rpx 0 rgba(74, 54, 44, 0.1);
+}
+
+.btn-ink {
+  background: var(--ink-primary);
+  color: var(--paper-white);
+  border: none;
+  border-radius: 255rpx 15rpx 225rpx 15rpx / 15rpx 225rpx 15rpx 255rpx;
+  padding: 22rpx 45rpx;
+  font-family: var(--font-handwritten);
+  font-size: 30rpx;
+  text-align: center;
+  box-shadow: 2rpx 4rpx 8rpx rgba(44, 62, 80, 0.2);
+}
+
+.btn-oxide {
+  background: var(--oxide-red);
+  color: var(--paper-white);
+  border: none;
+  border-radius: 255rpx 15rpx 225rpx 15rpx / 15rpx 225rpx 15rpx 255rpx;
+  padding: 22rpx 45rpx;
+  font-family: var(--font-handwritten);
+  font-size: 30rpx;
+  text-align: center;
+}
+
+/* 打字机输入框 */
+.input-typewriter {
+  background: var(--paper-cream);
+  border: none;
+  border-bottom: 2rpx solid var(--ink-muted);
+  border-radius: 4rpx 4rpx 0 0;
+  padding: 25rpx;
+  font-family: var(--font-mono);
+  font-size: 28rpx;
+  color: var(--ink-primary);
+  width: 100%;
+}
+
+.input-typewriter:focus {
+  border-bottom-color: var(--ink-primary);
+  background: var(--paper-white);
+}
+
+/* 诗意标题 */
+.title-poetic {
+  font-family: var(--font-display);
+  font-size: 48rpx;
+  color: var(--ink-primary);
+  line-height: 1.4;
+  letter-spacing: 4rpx;
+}
+
+.subtitle-poetic {
+  font-family: var(--font-body);
+  font-size: 26rpx;
+  color: var(--ink-muted);
+  font-style: italic;
+  margin-top: 15rpx;
+}
+
+/* 引用块 - 手写信样式 */
+.quote-letter {
+  background: var(--paper-cream);
+  padding: 35rpx 40rpx;
+  margin: 30rpx 0;
+  position: relative;
+  font-family: var(--font-handwritten);
+  font-size: 30rpx;
+  color: var(--ink-secondary);
+  line-height: 1.9;
+  border-left: 4rpx solid var(--oxide-red);
+}
+
+.quote-letter::before {
+  content: '"';
+  position: absolute;
+  top: 10rpx;
+  left: 20rpx;
+  font-size: 60rpx;
+  color: var(--ink-muted);
+  opacity: 0.3;
+  font-family: Georgia, serif;
+}
+
+/* 段落首字下沉 */
+.drop-cap::first-letter {
+  float: left;
+  font-family: var(--font-display);
+  font-size: 80rpx;
+  line-height: 0.8;
+  padding-right: 15rpx;
+  padding-top: 8rpx;
+  color: var(--oxide-red);
+}
+
+/* 标签 - 印章风格 */
+.tag-seal {
+  display: inline-block;
+  padding: 8rpx 20rpx;
+  background: var(--paper-cream);
+  border: 2rpx solid var(--oxide-red);
+  color: var(--oxide-red);
+  font-family: var(--font-handwritten);
+  font-size: 22rpx;
+  border-radius: 4rpx;
+  transform: rotate(-2deg);
+}
+
+/* 分隔线 - 手绘风格 */
+.divider-hand {
+  height: 2rpx;
+  background: linear-gradient(90deg, 
+    transparent 0%, 
+    var(--ink-muted) 20%, 
+    var(--ink-muted) 80%, 
+    transparent 100%
+  );
+  margin: 40rpx 0;
+  position: relative;
+}
+
+.divider-hand::after {
+  content: '§';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  background: var(--bg-primary);
+  padding: 0 20rpx;
+  color: var(--ink-muted);
+  font-size: 24rpx;
+}
+
+/* 工具类 */
+.text-center { text-align: center; }
+.text-left { text-align: left; }
+.text-right { text-align: right; }
+
+.mt-10 { margin-top: 10rpx; }
+.mt-20 { margin-top: 20rpx; }
+.mt-30 { margin-top: 30rpx; }
+.mt-40 { margin-top: 40rpx; }
+
+.mb-10 { margin-bottom: 10rpx; }
+.mb-20 { margin-bottom: 20rpx; }
+.mb-30 { margin-bottom: 30rpx; }
+.mb-40 { margin-bottom: 40rpx; }
+
+.p-20 { padding: 20rpx; }
+.p-30 { padding: 30rpx; }
+.p-40 { padding: 40rpx; }
+
+.flex { display: flex; }
+.flex-column { flex-direction: column; }
+.flex-center { justify-content: center; align-items: center; }
+.flex-between { justify-content: space-between; }
+.flex-1 { flex: 1; }
+
+.gap-10 { gap: 10rpx; }
+.gap-20 { gap: 20rpx; }
+.gap-30 { gap: 30rpx; }
+
+/* 空状态 - 诗意化 */
+.empty-state {
+  text-align: center;
+  padding: 100rpx 50rpx;
+}
+
+.empty-state .empty-icon {
+  font-size: 80rpx;
+  margin-bottom: 30rpx;
+  opacity: 0.5;
+}
+
+.empty-state .empty-text {
+  font-family: var(--font-handwritten);
+  font-size: 32rpx;
+  color: var(--ink-secondary);
+  margin-bottom: 15rpx;
+}
+
+.empty-state .empty-subtext {
+  font-size: 24rpx;
+  color: var(--ink-muted);
+  font-style: italic;
+}
+
+/* 安全区域 */
+.safe-area-bottom {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+/* 墨迹动画 */
+@keyframes inkSpread {
+  0% { transform: scale(0.8); opacity: 0; }
+  50% { opacity: 1; }
+  100% { transform: scale(1.2); opacity: 0; }
+}
+
+.ink-animation {
+  animation: inkSpread 2s ease-out infinite;
+}
+
+/* 手写笔迹动画 */
+@keyframes write {
+  0% { stroke-dashoffset: 1000; }
+  100% { stroke-dashoffset: 0; }
+}
+
+/* 纸张泛黄效果 */
+.paper-aging {
+  background: linear-gradient(135deg, 
+    var(--paper-white) 0%, 
+    var(--paper-cream) 50%,
+    var(--paper-white) 100%
+  );
+}

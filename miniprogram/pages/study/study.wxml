@@ -1,0 +1,183 @@
+<view class="container">
+  <!-- 墨迹装饰 -->
+  <view class="ink-splash" style="top: 80rpx; right: 40rpx; width: 100rpx; height: 100rpx;"></view>
+
+  <!-- 诗意头部 -->
+  <view class="poetic-header">
+    <view class="header-content">
+      <text class="header-title">今日探索</text>
+      <text class="header-subtitle">{{todayMood}}</text>
+    </view>
+    <!-- 搜索单词框 -->
+    <view class="search-box">
+      <input 
+        class="search-input" 
+        type="text" 
+        placeholder="输入单词查询释义和例句..." 
+        value="{{searchKeyword}}"
+        bindinput="onSearchInput"
+        bindconfirm="searchWord"
+      />
+      <view class="search-btn" bindtap="searchWord">
+        <text class="search-icon">搜索</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 词本选择 - 手卷风格 -->
+  <view class="scroll-selector" bindtap="toggleWordbookPicker">
+    <view class="scroll-edge left"></view>
+    <view class="scroll-content">
+      <text class="scroll-label">当前词卷</text>
+      <text class="scroll-value">{{selectedWordbookName}}</text>
+    </view>
+    <view class="scroll-edge right"></view>
+    <view class="scroll-arrow {{showWordbookPicker ? 'expanded' : ''}}">▼</view>
+  </view>
+
+  <!-- 词本选择器 -->
+  <view class="wordbook-picker {{showWordbookPicker ? 'show' : ''}}">
+    <view class="picker-mask" bindtap="toggleWordbookPicker"></view>
+    <view class="picker-content">
+      <view class="picker-title">选择词卷</view>
+      <view class="picker-list">
+        <view 
+          wx:for="{{wordbooks}}" 
+          wx:key="id" 
+          class="picker-item {{selectedWordbookId === item.id ? 'active' : ''}}"
+          bindtap="selectWordbook"
+          data-id="{{item.id}}"
+        >
+          <view class="item-marker">{{selectedWordbookId === item.id ? '◆' : '◇'}}</view>
+          <view class="item-info">
+            <text class="item-name">{{item.name}}</text>
+            <text class="item-count">{{item.wordCount}} 词</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 探索进度 - 墨水扩散意象 -->
+  <view class="ink-progress">
+    <view class="progress-label">
+      <text class="label-text">探索进度</text>
+      <text class="label-hint">{{progressHint}}</text>
+    </view>
+    <view class="ink-visual">
+      <view class="ink-drop" style="opacity: {{0.3 + progressPercent / 200}}; transform: scale({{0.8 + progressPercent / 100}});"></view>
+      <view class="ink-ripple" style="opacity: {{0.1 + progressPercent / 300}}; transform: scale({{1 + progressPercent / 50}});"></view>
+      <view class="progress-text">{{todayLearned}}/{{dailyGoal}}</view>
+    </view>
+    <view class="progress-desc">
+      <text class="desc-item">待探索 {{totalWords}} 词</text>
+      <text class="desc-divider">|</text>
+      <text class="desc-item">待温习 {{totalReview}} 词</text>
+    </view>
+  </view>
+
+  <!-- 两个入口 - 古籍风格 -->
+  <view class="mode-entrances">
+    <view class="entrance-scroll learn-scroll" bindtap="goToLearnMode">
+      <view class="scroll-ribbon"></view>
+      <view class="scroll-body">
+        <view class="scroll-icon">✦</view>
+        <view class="scroll-main">
+          <text class="scroll-title">探索新词</text>
+          <text class="scroll-desc">{{learnDesc}}</text>
+        </view>
+        <view class="scroll-badge" wx:if="{{totalWords > 0}}">{{totalWords}}</view>
+      </view>
+      <view class="scroll-end"></view>
+    </view>
+
+    <view class="entrance-scroll review-scroll" bindtap="goToReviewMode">
+      <view class="scroll-ribbon"></view>
+      <view class="scroll-body">
+        <view class="scroll-icon">◈</view>
+        <view class="scroll-main">
+          <text class="scroll-title">温故知新</text>
+          <text class="scroll-desc">{{reviewDesc}}</text>
+        </view>
+        <view class="scroll-badge" wx:if="{{totalReview > 0}}">{{totalReview}}</view>
+      </view>
+      <view class="scroll-end"></view>
+    </view>
+  </view>
+
+  <!-- 今日足迹 - 淡化统计感 -->
+  <view class="footprints">
+    <view class="footprints-label">
+      <text class="label-text">今日足迹</text>
+    </view>
+    <view class="footprints-content">
+      <view class="footprint-item">
+        <view class="footprint-mark">{{todayLearned > 0 ? '✓' : '○'}}</view>
+        <text class="footprint-text">探索 {{todayLearned}} 词</text>
+      </view>
+      <view class="footprint-item">
+        <view class="footprint-mark">{{todayReviewed > 0 ? '✓' : '○'}}</view>
+        <text class="footprint-text">温习 {{todayReviewed}} 词</text>
+      </view>
+      <view class="footprint-item" wx:if="{{correctCount + wrongCount > 0}}">
+        <view class="footprint-mark">~</view>
+        <text class="footprint-text">正确 {{Math.round(correctCount / (correctCount + wrongCount) * 100)}}%</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部留白 -->
+  <view class="bottom-space"></view>
+
+  <!-- 搜索结果弹窗 -->
+  <view wx:if="{{showSearchResult}}" class="dialog-overlay" bindtap="hideSearchResult">
+    <view class="search-result-dialog" catchtap="">
+      <view class="dialog-header">
+        <text class="dialog-title">单词查询</text>
+        <view class="dialog-close" bindtap="hideSearchResult">×</view>
+      </view>
+      
+      <view wx:if="{{searchResult}}" class="dialog-content">
+        <!-- 单词信息 -->
+        <view class="result-word">
+          <text class="word-text">{{searchResult.word}}</text>
+          <text wx:if="{{searchResult.phonetic}}" class="word-phonetic">{{searchResult.phonetic}}</text>
+        </view>
+        
+        <!-- 释义 -->
+        <view wx:if="{{searchResult.meaning}}" class="result-section">
+          <view class="section-divider">
+            <view class="divider-line"></view>
+            <text class="divider-text">释义</text>
+            <view class="divider-line"></view>
+          </view>
+          <text class="meaning-text">{{searchResult.meaning}}</text>
+        </view>
+        
+        <!-- 例句 -->
+        <view wx:if="{{searchResult.examples && searchResult.examples.length > 0}}" class="result-section">
+          <view class="section-divider">
+            <view class="divider-line"></view>
+            <text class="divider-text">例句</text>
+            <view class="divider-line"></view>
+          </view>
+          <view class="example-list">
+            <view wx:for="{{searchResult.examples}}" wx:key="index" class="example-item">
+              <text class="example-en">{{item.sentence}}</text>
+              <text wx:if="{{item.translation}}" class="example-cn">{{item.translation}}</text>
+            </view>
+          </view>
+        </view>
+        
+        <!-- 无例句提示 -->
+        <view wx:if="{{!searchResult.meaning && !searchResult.examples}}" class="result-empty">
+          <text>暂无该单词信息</text>
+        </view>
+      </view>
+      
+      <view wx:else class="dialog-loading">
+        <text>查询中...</text>
+      </view>
+    </view>
+  </view>
+</view>

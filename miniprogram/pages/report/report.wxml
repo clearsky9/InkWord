@@ -1,0 +1,173 @@
+<view class="container">
+  <!-- 墨迹装饰 -->
+  <view class="ink-splash" style="top: 80rpx; right: 40rpx;"></view>
+
+  <!-- 诗意头部 -->
+  <view class="poetic-header">
+    <view class="header-main">
+      <text class="header-title">学记</text>
+      <text class="header-subtitle">{{dateRange}}</text>
+    </view>
+    <view class="header-verse">
+      <text class="verse-text">{{randomVerse}}</text>
+    </view>
+  </view>
+
+  <!-- 时段选择 - 竹简风格 -->
+  <view class="bamboo-tabs">
+    <view class="bamboo-slip {{reportType === 'daily' ? 'active' : ''}}" bindtap="switchReportType" data-type="daily">
+      <text class="slip-text">日课</text>
+    </view>
+    <view class="bamboo-slip {{reportType === 'weekly' ? 'active' : ''}}" bindtap="switchReportType" data-type="weekly">
+      <text class="slip-text">周记</text>
+    </view>
+    <view class="bamboo-slip {{reportType === 'monthly' ? 'active' : ''}}" bindtap="switchReportType" data-type="monthly">
+      <text class="slip-text">月志</text>
+    </view>
+  </view>
+
+  <!-- 学习概览 - 卷轴风格 -->
+  <view class="scroll-overview">
+    <view class="overview-header">
+      <text class="overview-title">足迹</text>
+      <view class="trend-ink {{trend}}">
+        <text class="trend-text">{{trend === 'up' ? '↗ 渐进' : trend === 'down' ? '↘ 缓行' : '→ 持平'}}</text>
+      </view>
+    </view>
+    <view class="stats-ink">
+      <view class="ink-item">
+        <view class="ink-drop" style="opacity: 0.8;"></view>
+        <text class="ink-value">{{stats.totalDays}}</text>
+        <text class="ink-label">学习日</text>
+      </view>
+      <view class="ink-item">
+        <view class="ink-drop" style="opacity: 0.6;"></view>
+        <text class="ink-value">{{stats.totalWords}}</text>
+        <text class="ink-label">探索词</text>
+      </view>
+      <view class="ink-item">
+        <view class="ink-drop" style="opacity: 0.4;"></view>
+        <text class="ink-value">{{stats.totalReviews}}</text>
+        <text class="ink-label">温习次</text>
+      </view>
+      <view class="ink-item">
+        <view class="ink-drop" style="opacity: 0.3;"></view>
+        <text class="ink-value">{{stats.totalDialogues}}</text>
+        <text class="ink-label">对话回</text>
+      </view>
+    </view>
+    <view class="overview-extra">
+      <view class="extra-line">
+        <text class="extra-label">日均探索</text>
+        <text class="extra-value">{{stats.avgWordsPerDay}} 词</text>
+      </view>
+      <view class="extra-line">
+        <text class="extra-label">心领神会</text>
+        <text class="extra-value">{{stats.masteryRate}}%</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 趋势图表 - 水墨风格 -->
+  <view class="ink-chart" wx:if="{{reportType !== 'daily'}}">
+    <view class="chart-header">
+      <text class="chart-title">{{reportType === 'weekly' ? '七日墨迹' : '月度留痕'}}</text>
+    </view>
+    <view class="chart-legend">
+      <view class="legend-item">
+        <view class="legend-ink" style="background: #A0522D;"></view>
+        <text class="legend-text">探索</text>
+      </view>
+      <view class="legend-item">
+        <view class="legend-ink" style="background: #7D9B76;"></view>
+        <text class="legend-text">温习</text>
+      </view>
+    </view>
+    <view class="chart-scroll">
+      <view class="chart-paper">
+        <view class="chart-grid">
+          <view class="grid-line" style="top: 0%"></view>
+          <view class="grid-line" style="top: 50%"></view>
+          <view class="grid-line" style="top: 100%"></view>
+        </view>
+        <view class="chart-bars">
+          <view wx:for="{{reportType === 'weekly' ? dailyData : monthlyData}}" wx:key="date" class="bar-group">
+            <view class="bar-stack">
+              <view wx:if="{{item.wordCount > 0}}" class="bar-ink learn" style="height: {{item.wordPercent}}%"></view>
+              <view wx:if="{{item.reviewCount > 0}}" class="bar-ink review" style="height: {{item.reviewPercent}}%"></view>
+            </view>
+            <text class="bar-label">{{item.day || item.date}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 掌握程度 - 印章分布 -->
+  <view class="seal-distribution">
+    <view class="distribution-header">
+      <text class="distribution-title">印记分布</text>
+    </view>
+    <view class="seal-list">
+      <view wx:for="{{masteryDistribution}}" wx:key="level" class="seal-item">
+        <view class="seal-bar-wrapper">
+          <view class="seal-bar" style="width: {{item.percent}}%; background-color: {{item.color}};"></view>
+        </view>
+        <view class="seal-info">
+          <view class="seal-dot" style="background-color: {{item.color}};"></view>
+          <text class="seal-name">{{item.level}}</text>
+          <text class="seal-count">{{item.count}}枚</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 待琢之玉 - 薄弱词汇 -->
+  <view class="jade-section" wx:if="{{weakWords.length > 0}}">
+    <view class="jade-header">
+      <text class="jade-title">待琢之玉</text>
+      <text class="jade-hint">尚需打磨的词汇</text>
+    </view>
+    <view class="jade-list">
+      <view wx:for="{{weakWords}}" wx:key="word" class="jade-item" bindtap="reviewWeakWord" data-word="{{item.word}}">
+        <view class="jade-mark">{{['甲', '乙', '丙', '丁', '戊', '己', '庚', '辛', '壬', '癸'][index]}}</view>
+        <view class="jade-info">
+          <text class="jade-word">{{item.word}}</text>
+          <text class="jade-meaning">{{item.meaning}}</text>
+        </view>
+        <view class="jade-status">
+          <view class="status-ink" style="opacity: {{0.2 + item.masteryLevel * 0.2}};"></view>
+          <text class="status-text">{{item.reviewCount}}次</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 师者之言 - 学习建议 -->
+  <view class="master-words" wx:if="{{recommendations.length > 0}}">
+    <view class="words-header">
+      <text class="words-title">师者之言</text>
+    </view>
+    <view class="words-list">
+      <view wx:for="{{recommendations}}" wx:key="title" class="word-scroll {{item.type}}" bindtap="{{item.type === 'study' ? 'goToStudy' : item.type === 'review' ? 'goToWordbook' : item.type === 'dialogue' ? 'goToAI' : ''}}">
+        <view class="scroll-mark">{{item.icon}}</view>
+        <view class="scroll-content">
+          <text class="scroll-title">{{item.title}}</text>
+          <text class="scroll-desc">{{item.desc}}</text>
+        </view>
+        <view class="scroll-arrow">›</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 分享按钮 -->
+  <view class="share-section">
+    <view class="share-btn" bindtap="shareReport">
+      <text class="share-icon">✉</text>
+      <text class="share-text">传书</text>
+    </view>
+  </view>
+
+  <!-- 底部留白 -->
+  <view class="bottom-space"></view>
+</view>

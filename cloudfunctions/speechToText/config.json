@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "openapi": []
+  },
+  "triggers": [],
+  "envVariables": {
+    "TENCENT_SECRET_ID": "",
+    "TENCENT_SECRET_KEY": ""
+  }
+}

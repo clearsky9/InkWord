@@ -1,0 +1,584 @@
+.container {
+  min-height: 100vh;
+  background-color: #F7F5F0;
+  background-image: radial-gradient(ellipse at 20% 30%, rgba(139, 90, 43, 0.03) 0%, transparent 50%), radial-gradient(ellipse at 80% 70%, rgba(160, 82, 45, 0.02) 0%, transparent 50%);
+  padding: 40rpx 30rpx;
+  padding-bottom: 60rpx;
+  position: relative;
+}
+
+.ink-splash {
+  position: absolute;
+  width: 120rpx;
+  height: 120rpx;
+  background: radial-gradient(ellipse, rgba(44, 62, 80, 0.06) 0%, transparent 70%);
+  border-radius: 50%;
+  filter: blur(20rpx);
+  pointer-events: none;
+}
+
+/* 诗意头部 */
+.poetic-header {
+  margin-bottom: 30rpx;
+}
+
+.header-main {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+
+.header-title {
+  font-family: "STXingkai", "KaiTi", cursive;
+  font-size: 48rpx;
+  color: #2C3E50;
+}
+
+.header-subtitle {
+  font-size: 24rpx;
+  color: #A0AEC0;
+}
+
+.header-verse {
+  padding: 20rpx 25rpx;
+  background: rgba(253, 252, 248, 0.6);
+  border-left: 3rpx solid #A0522D;
+  border-radius: 0 8rpx 8rpx 0;
+}
+
+.verse-text {
+  font-size: 26rpx;
+  color: #4A5568;
+  font-style: italic;
+}
+
+/* 竹简标签 */
+.bamboo-tabs {
+  display: flex;
+  gap: 15rpx;
+  margin-bottom: 30rpx;
+}
+
+.bamboo-slip {
+  flex: 1;
+  padding: 20rpx 0;
+  background: rgba(253, 252, 248, 0.6);
+  border-radius: 4rpx;
+  text-align: center;
+  border: 1rpx solid transparent;
+  transition: all 0.2s ease;
+}
+
+.bamboo-slip.active {
+  background: #FDFCF8;
+  border-color: rgba(160, 82, 45, 0.3);
+}
+
+.slip-text {
+  font-size: 28rpx;
+  color: #718096;
+  font-family: "STXingkai", "KaiTi", cursive;
+}
+
+.bamboo-slip.active .slip-text {
+  color: #A0522D;
+}
+
+/* 卷轴概览 */
+.scroll-overview {
+  background: #FDFCF8;
+  border-radius: 4rpx 16rpx 12rpx 20rpx;
+  padding: 30rpx;
+  margin-bottom: 30rpx;
+  box-shadow: 0 2rpx 8rpx rgba(74, 54, 44, 0.08);
+}
+
+.overview-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25rpx;
+}
+
+.overview-title {
+  font-size: 28rpx;
+  color: #A0522D;
+  font-family: "STXingkai", "KaiTi", cursive;
+}
+
+.trend-ink {
+  padding: 8rpx 16rpx;
+  border-radius: 4rpx;
+  font-size: 22rpx;
+}
+
+.trend-ink.up {
+  background: rgba(125, 155, 118, 0.15);
+}
+
+.trend-ink.down {
+  background: rgba(160, 82, 45, 0.1);
+}
+
+.trend-ink.stable {
+  background: #F5F1E8;
+}
+
+.trend-text {
+  color: #4A5568;
+}
+
+.trend-ink.up .trend-text {
+  color: #7D9B76;
+}
+
+.trend-ink.down .trend-text {
+  color: #A0522D;
+}
+
+/* 墨迹统计 */
+.stats-ink {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 25rpx;
+}
+
+.ink-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+}
+
+.ink-drop {
+  width: 20rpx;
+  height: 20rpx;
+  background: #2C3E50;
+  border-radius: 50%;
+  margin-bottom: 10rpx;
+}
+
+.ink-value {
+  font-size: 36rpx;
+  color: #2C3E50;
+  font-family: Georgia, serif;
+  margin-bottom: 6rpx;
+}
+
+.ink-label {
+  font-size: 20rpx;
+  color: #718096;
+}
+
+/* 额外统计 */
+.overview-extra {
+  border-top: 1rpx solid #F5F1E8;
+  padding-top: 20rpx;
+}
+
+.extra-line {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10rpx 0;
+}
+
+.extra-label {
+  font-size: 24rpx;
+  color: #718096;
+}
+
+.extra-value {
+  font-size: 26rpx;
+  color: #A0522D;
+  font-family: Georgia, serif;
+}
+
+/* 水墨图表 */
+.ink-chart {
+  background: #FDFCF8;
+  border-radius: 4rpx 16rpx 12rpx 20rpx;
+  padding: 30rpx;
+  margin-bottom: 30rpx;
+  box-shadow: 0 2rpx 8rpx rgba(74, 54, 44, 0.08);
+}
+
+.chart-header {
+  margin-bottom: 20rpx;
+}
+
+.chart-title {
+  font-size: 28rpx;
+  color: #A0522D;
+  font-family: "STXingkai", "KaiTi", cursive;
+}
+
+.chart-legend {
+  display: flex;
+  justify-content: center;
+  gap: 30rpx;
+  margin-bottom: 20rpx;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+}
+
+.legend-ink {
+  width: 12rpx;
+  height: 12rpx;
+  border-radius: 50%;
+}
+
+.legend-text {
+  font-size: 22rpx;
+  color: #718096;
+}
+
+.chart-scroll {
+  overflow-x: auto;
+}
+
+.chart-paper {
+  position: relative;
+  height: 200rpx;
+  min-width: 100%;
+}
+
+.chart-grid {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 30rpx;
+}
+
+.grid-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1rpx;
+  background: linear-gradient(90deg, transparent, #E8DCC8, transparent);
+}
+
+.chart-bars {
+  display: flex;
+  justify-content: space-around;
+  align-items: flex-end;
+  height: 170rpx;
+  padding: 0 10rpx;
+}
+
+.bar-group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+}
+
+.bar-stack {
+  display: flex;
+  align-items: flex-end;
+  gap: 4rpx;
+  height: 140rpx;
+  margin-bottom: 10rpx;
+}
+
+.bar-ink {
+  width: 16rpx;
+  border-radius: 4rpx 4rpx 0 0;
+  min-height: 4rpx;
+}
+
+.bar-ink.learn {
+  background: #A0522D;
+}
+
+.bar-ink.review {
+  background: #7D9B76;
+}
+
+.bar-label {
+  font-size: 20rpx;
+  color: #718096;
+}
+
+/* 印章分布 */
+.seal-distribution {
+  background: #FDFCF8;
+  border-radius: 4rpx 16rpx 12rpx 20rpx;
+  padding: 30rpx;
+  margin-bottom: 30rpx;
+  box-shadow: 0 2rpx 8rpx rgba(74, 54, 44, 0.08);
+}
+
+.distribution-header {
+  margin-bottom: 20rpx;
+}
+
+.distribution-title {
+  font-size: 28rpx;
+  color: #A0522D;
+  font-family: "STXingkai", "KaiTi", cursive;
+}
+
+.seal-list {
+  display: flex;
+  flex-direction: column;
+  gap: 15rpx;
+}
+
+.seal-item {
+  display: flex;
+  flex-direction: column;
+}
+
+.seal-bar-wrapper {
+  height: 12rpx;
+  background: #F5F1E8;
+  border-radius: 6rpx;
+  overflow: hidden;
+  margin-bottom: 8rpx;
+}
+
+.seal-bar {
+  height: 100%;
+  border-radius: 6rpx;
+  transition: width 0.3s ease;
+}
+
+.seal-info {
+  display: flex;
+  align-items: center;
+  gap: 10rpx;
+}
+
+.seal-dot {
+  width: 12rpx;
+  height: 12rpx;
+  border-radius: 50%;
+}
+
+.seal-name {
+  flex: 1;
+  font-size: 24rpx;
+  color: #4A5568;
+}
+
+.seal-count {
+  font-size: 22rpx;
+  color: #A0AEC0;
+  font-family: Georgia, serif;
+}
+
+/* 待琢之玉 */
+.jade-section {
+  background: #FDFCF8;
+  border-radius: 4rpx 16rpx 12rpx 20rpx;
+  padding: 30rpx;
+  margin-bottom: 30rpx;
+  box-shadow: 0 2rpx 8rpx rgba(74, 54, 44, 0.08);
+}
+
+.jade-header {
+  margin-bottom: 20rpx;
+}
+
+.jade-title {
+  font-size: 28rpx;
+  color: #A0522D;
+  font-family: "STXingkai", "KaiTi", cursive;
+  margin-bottom: 6rpx;
+  display: block;
+}
+
+.jade-hint {
+  font-size: 22rpx;
+  color: #A0AEC0;
+  font-style: italic;
+}
+
+.jade-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12rpx;
+}
+
+.jade-item {
+  display: flex;
+  align-items: center;
+  padding: 20rpx;
+  background: #F5F1E8;
+  border-radius: 4rpx;
+}
+
+.jade-mark {
+  width: 44rpx;
+  height: 44rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(160, 82, 45, 0.15);
+  border-radius: 50%;
+  font-size: 22rpx;
+  color: #A0522D;
+  font-family: "STXingkai", "KaiTi", cursive;
+  margin-right: 15rpx;
+}
+
+.jade-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.jade-word {
+  font-size: 28rpx;
+  color: #2C3E50;
+  font-family: Georgia, serif;
+  margin-bottom: 4rpx;
+}
+
+.jade-meaning {
+  font-size: 22rpx;
+  color: #718096;
+}
+
+.jade-status {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6rpx;
+}
+
+.status-ink {
+  width: 16rpx;
+  height: 16rpx;
+  background: #2C3E50;
+  border-radius: 50%;
+}
+
+.status-text {
+  font-size: 20rpx;
+  color: #A0AEC0;
+}
+
+/* 师者之言 */
+.master-words {
+  background: #FDFCF8;
+  border-radius: 4rpx 16rpx 12rpx 20rpx;
+  padding: 30rpx;
+  margin-bottom: 30rpx;
+  box-shadow: 0 2rpx 8rpx rgba(74, 54, 44, 0.08);
+}
+
+.words-header {
+  margin-bottom: 20rpx;
+}
+
+.words-title {
+  font-size: 28rpx;
+  color: #A0522D;
+  font-family: "STXingkai", "KaiTi", cursive;
+}
+
+.words-list {
+  display: flex;
+  flex-direction: column;
+  gap: 15rpx;
+}
+
+.word-scroll {
+  display: flex;
+  align-items: center;
+  padding: 22rpx 20rpx;
+  background: #F5F1E8;
+  border-radius: 4rpx;
+  border-left: 4rpx solid transparent;
+}
+
+.word-scroll.study {
+  border-left-color: #A0522D;
+}
+
+.word-scroll.review {
+  border-left-color: #7D9B76;
+}
+
+.word-scroll.dialogue {
+  border-left-color: #5D6D7E;
+}
+
+.word-scroll.motivation {
+  border-left-color: #C17F59;
+}
+
+.word-scroll.praise {
+  border-left-color: #D4A574;
+}
+
+.word-scroll.mastery {
+  border-left-color: #8B7355;
+}
+
+.scroll-mark {
+  font-size: 32rpx;
+  margin-right: 15rpx;
+}
+
+.scroll-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.scroll-title {
+  font-size: 26rpx;
+  color: #2C3E50;
+  margin-bottom: 4rpx;
+}
+
+.scroll-desc {
+  font-size: 22rpx;
+  color: #718096;
+}
+
+.scroll-arrow {
+  font-size: 28rpx;
+  color: #A0AEC0;
+}
+
+/* 分享区域 */
+.share-section {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 30rpx;
+}
+
+.share-btn {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  padding: 20rpx 50rpx;
+  background: #2C3E50;
+  border-radius: 4rpx 16rpx 12rpx 20rpx;
+  box-shadow: 0 4rpx 12rpx rgba(44, 62, 80, 0.2);
+}
+
+.share-icon {
+  font-size: 28rpx;
+  color: #FDFCF8;
+}
+
+.share-text {
+  font-size: 28rpx;
+  color: #FDFCF8;
+  font-family: "STXingkai", "KaiTi", cursive;
+}
+
+.bottom-space {
+  height: 40rpx;
+}

@@ -1,0 +1,374 @@
+<view class="container">
+  <!-- 墨迹装饰 -->
+  <view class="ink-splash" style="top: 60rpx; right: 30rpx;"></view>
+  
+  <!-- 诗意头部 -->
+  <view class="poetic-header">
+    <view class="header-main">
+      <text class="header-title">对话</text>
+      <text class="header-subtitle">与语言的私密交谈</text>
+    </view>
+    <view class="header-actions">
+      <view class="action-btn" bindtap="showHistoryModal">
+        <text class="action-icon">◈</text>
+        <text class="action-text">往事</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 模式选择 - 信笺风格 -->
+  <view class="mode-tabs">
+    <view class="tab-ink {{currentMode === 'chat' ? 'active' : ''}}" bindtap="switchMode" data-mode="chat">
+      <text class="tab-text">闲谈</text>
+    </view>
+    <view class="tab-ink {{currentMode === 'scenario' ? 'active' : ''}}" bindtap="switchMode" data-mode="scenario">
+      <text class="tab-text">情景</text>
+    </view>
+    <view class="tab-ink {{currentMode === 'sentence' ? 'active' : ''}}" bindtap="switchMode" data-mode="sentence">
+      <text class="tab-text">造句</text>
+    </view>
+  </view>
+
+  <!-- 自由对话模式 -->
+  <view wx:if="{{currentMode === 'chat'}}" class="chat-section">
+    <scroll-view class="letter-container" scroll-y="true" scroll-into-view="{{scrollTo}}">
+      <view class="letters-timeline">
+        <block wx:for="{{messages}}" wx:key="index">
+          <view id="msg-{{index}}" class="letter-item {{item.type === 'user' ? 'user-letter' : 'ai-letter'}}">
+            <view class="letter-paper">
+              <text class="letter-content">{{item.content}}</text>
+              <text class="letter-time">{{item.time}}</text>
+            </view>
+          </view>
+        </block>
+        <view wx:if="{{isLoading}}" class="thinking-item">
+          <view class="thinking-ink">
+            <view class="ink-dot"></view>
+            <view class="ink-dot"></view>
+            <view class="ink-dot"></view>
+          </view>
+          <text class="thinking-text">正在思索...</text>
+        </view>
+      </view>
+    </scroll-view>
+
+    <view class="compose-area">
+      <view class="compose-paper">
+        <input 
+          class="compose-input" 
+          placeholder="写下你想说的话..." 
+          placeholder-class="placeholder-hand"
+          value="{{inputText}}"
+          bindinput="onInputChange"
+          bindconfirm="sendMessage"
+        />
+        <view class="compose-actions">
+          <view class="voice-btn {{isRecording ? 'recording' : ''}}" bindtouchstart="startVoiceInput" bindtouchend="stopVoiceInput">
+            <text class="voice-icon">✎</text>
+          </view>
+          <view class="send-btn {{canSend ? 'active' : ''}}" bindtap="sendMessage">
+            <text class="send-icon">✉</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="quick-inks">
+      <text class="quick-label">或许你想问：</text>
+      <view class="quick-items">
+        <text class="quick-item" bindtap="sendQuickQuestion" data-question="如何记忆单词？">如何记忆单词？</text>
+        <text class="quick-item" bindtap="sendQuickQuestion" data-question="帮我造个句子">帮我造个句子</text>
+        <text class="quick-item" bindtap="sendQuickQuestion" data-question="这个词怎么用？">这个词怎么用？</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 情景对话模式 -->
+  <view wx:if="{{currentMode === 'scenario'}}" class="scenario-section">
+    <view wx:if="{{!currentScenario}}" class="scenario-selection">
+      <view class="selection-header">
+        <text class="selection-title">选择一个情境</text>
+        <text class="selection-desc">进入不同的场景，开始你的表演</text>
+      </view>
+      <view class="scenario-scrolls">
+        <view class="scenario-scroll" bindtap="selectScenario" data-scenario="shopping">
+          <view class="scroll-mark">✦</view>
+          <view class="scroll-info">
+            <text class="scroll-name">市集</text>
+            <text class="scroll-desc">在商店与店员的对话</text>
+          </view>
+        </view>
+        <view class="scenario-scroll" bindtap="selectScenario" data-scenario="restaurant">
+          <view class="scroll-mark">◈</view>
+          <view class="scroll-info">
+            <text class="scroll-name">食肆</text>
+            <text class="scroll-desc">在餐厅点餐交谈</text>
+          </view>
+        </view>
+        <view class="scenario-scroll" bindtap="selectScenario" data-scenario="travel">
+          <view class="scroll-mark">❋</view>
+          <view class="scroll-info">
+            <text class="scroll-name">旅途</text>
+            <text class="scroll-desc">在机场或酒店问路</text>
+          </view>
+        </view>
+        <view class="scenario-scroll" bindtap="selectScenario" data-scenario="interview">
+          <view class="scroll-mark">✶</view>
+          <view class="scroll-info">
+            <text class="scroll-name">面试</text>
+            <text class="scroll-desc">求职面试的对话</text>
+          </view>
+        </view>
+        <view class="scenario-scroll" bindtap="selectScenario" data-scenario="daily">
+          <view class="scroll-mark">✻</view>
+          <view class="scroll-info">
+            <text class="scroll-name">日常</text>
+            <text class="scroll-desc">与朋友闲聊</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view wx:else class="scenario-chat">
+      <view class="scenario-header">
+        <view class="back-btn" bindtap="exitScenario">← 返回</view>
+        <view class="scenario-title">
+          <text class="title-name">{{scenarioInfo.name}}</text>
+          <text class="title-hint">{{scenarioInfo.hint}}</text>
+        </view>
+        <view class="report-btn {{evaluationData ? 'has-report' : ''}}" bindtap="showEvaluationModal">
+          <text class="report-icon">✦</text>
+          <text class="report-text">报告</text>
+        </view>
+      </view>
+
+      <scroll-view class="letter-container" scroll-y="true" scroll-into-view="{{scrollTo}}">
+        <view class="letters-timeline">
+          <block wx:for="{{scenarioMessages}}" wx:key="index">
+            <view id="msg-{{index}}" class="letter-item {{item.type === 'user' ? 'user-letter' : 'ai-letter'}}">
+              <view class="letter-paper">
+                <text class="letter-content">{{item.content}}</text>
+                <text class="letter-time">{{item.time}}</text>
+              </view>
+            </view>
+          </block>
+          <view wx:if="{{isLoading}}" class="thinking-item">
+            <view class="thinking-ink">
+              <view class="ink-dot"></view>
+              <view class="ink-dot"></view>
+              <view class="ink-dot"></view>
+            </view>
+            <text class="thinking-text">对方正在输入...</text>
+          </view>
+        </view>
+      </scroll-view>
+
+      <view class="compose-area">
+        <view class="compose-paper">
+          <input 
+            class="compose-input" 
+            placeholder="回复..." 
+            placeholder-class="placeholder-hand"
+            value="{{scenarioInput}}"
+            bindinput="onScenarioInput"
+            bindconfirm="sendScenarioMessage"
+          />
+          <view class="compose-actions">
+            <view class="voice-btn {{isRecording ? 'recording' : ''}}" bindtouchstart="startScenarioVoice" bindtouchend="stopVoiceInput">
+              <text class="voice-icon">✎</text>
+            </view>
+            <view class="send-btn {{canSendScenario ? 'active' : ''}}" bindtap="sendScenarioMessage">
+              <text class="send-icon">✉</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 造句模式 -->
+  <view wx:if="{{currentMode === 'sentence'}}" class="sentence-section">
+    <view class="sentence-input-card">
+      <view class="card-header">
+        <text class="card-title">造句工坊</text>
+        <text class="card-desc">给我一个词，我为你编织句子</text>
+      </view>
+      <input 
+        class="word-input" 
+        placeholder="输入一个单词..." 
+        placeholder-class="placeholder-hand"
+        value="{{sentenceWord}}"
+        bindinput="onSentenceInput"
+      />
+      <input 
+        class="meaning-input" 
+        placeholder="它的意思是...（可选）" 
+        placeholder-class="placeholder-hand"
+        value="{{sentenceMeaning}}"
+        bindinput="onMeaningInput"
+      />
+      <view class="generate-actions">
+        <view class="generate-btn {{canGenerate ? 'active' : ''}}" bindtap="generateSentence">
+          <text class="btn-text">生成例句</text>
+        </view>
+      </view>
+    </view>
+
+    <view wx:if="{{generatedSentences.length > 0}}" class="sentences-result">
+      <view class="result-header">
+        <text class="result-title">为你写就</text>
+      </view>
+      <view class="sentences-list">
+        <view wx:for="{{generatedSentences}}" wx:key="index" class="sentence-paper">
+          <text class="sentence-en">{{item.en}}</text>
+          <text class="sentence-cn">{{item.cn}}</text>
+          <view class="sentence-meta" wx:if="{{item.partOfSpeech}}">
+            <text class="meta-tag">{{item.partOfSpeech}}</text>
+            <text class="meta-tag">{{item.difficulty}}</text>
+          </view>
+          <view class="sentence-actions">
+            <view class="action-ink" bindtap="speakSentence" data-text="{{item.en}}">
+              <text class="action-icon">♪</text>
+              <text class="action-label">朗读</text>
+            </view>
+            <view class="action-ink" bindtap="copySentence" data-text="{{item.en}}">
+              <text class="action-icon">❏</text>
+              <text class="action-label">复制</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 历史弹窗 -->
+  <view wx:if="{{showHistory}}" class="dialog-overlay" bindtap="hideHistoryModal">
+    <view class="history-scroll" catchtap="">
+      <view class="scroll-header">
+        <text class="scroll-title">往事如烟</text>
+        <view class="clear-btn" bindtap="clearAllHistory">
+          <text class="clear-text">清空</text>
+        </view>
+      </view>
+      <scroll-view class="history-list" scroll-y="true">
+        <block wx:for="{{dialogueHistory}}" wx:key="id">
+          <view class="history-letter" bindtap="viewHistoryDetail" data-index="{{index}}">
+            <view class="letter-mark">{{item.scenarioName ? '◈' : '✦'}}</view>
+            <view class="letter-preview">
+              <text class="preview-title">{{item.scenarioName || '闲谈'}}</text>
+              <text class="preview-time">{{item.time}}</text>
+            </view>
+            <view class="letter-count">{{item.messages.length}} 封</view>
+          </view>
+        </block>
+        <view wx:if="{{dialogueHistory.length === 0}}" class="history-empty">
+          <text class="empty-text">暂无书信往来</text>
+        </view>
+      </scroll-view>
+      <view class="scroll-footer">
+        <view class="close-btn" bindtap="hideHistoryModal">合上</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 评价弹窗 -->
+  <view wx:if="{{showEvaluation}}" class="dialog-overlay" bindtap="hideEvaluationModal">
+    <view class="evaluation-scroll evaluation-modal" catchtap="">
+      <view class="scroll-header">
+        <text class="scroll-title">对话评价报告</text>
+        <view class="score-section">
+          <text class="score-grade" wx:if="{{evaluationData.grade}}">{{evaluationData.grade}}</text>
+          <view class="score-seal">
+            <text class="score-value">{{evaluationData.totalScore}}</text>
+          </view>
+        </view>
+      </view>
+      <scroll-view class="evaluation-content" scroll-y="true" enable-flex="true">
+        <!-- 总体评价 -->
+        <view wx:if="{{evaluationData.overall}}" class="evaluation-section">
+          <text class="section-title">总体评价</text>
+          <text class="section-text">{{evaluationData.overall.summary}}</text>
+        </view>
+        
+        <!-- 优点 -->
+        <view wx:if="{{evaluationData.overall.strengths && evaluationData.overall.strengths.length > 0}}" class="evaluation-section">
+          <text class="section-title">表现亮点</text>
+          <view class="tag-list">
+            <text wx:for="{{evaluationData.overall.strengths}}" wx:key="*this" class="tag tag-success">{{item}}</text>
+          </view>
+        </view>
+        
+        <!-- 改进建议 -->
+        <view wx:if="{{evaluationData.overall.improvements && evaluationData.overall.improvements.length > 0}}" class="evaluation-section">
+          <text class="section-title">改进方向</text>
+          <view class="tag-list">
+            <text wx:for="{{evaluationData.overall.improvements}}" wx:key="*this" class="tag tag-warning">{{item}}</text>
+          </view>
+        </view>
+        
+        <!-- 各维度评分 -->
+        <view wx:if="{{evaluationData.dimensions}}" class="evaluation-section">
+          <text class="section-title">维度评分</text>
+          <view wx:for="{{evaluationData.dimensions}}" wx:key="name" class="dimension-item">
+            <view class="dimension-header">
+              <text class="dimension-name">{{item.name}}</text>
+              <text class="dimension-score">{{item.score}}/25</text>
+            </view>
+            <view class="progress-bar">
+              <view class="progress-fill" style="width: {{item.percentage}};"></view>
+            </view>
+            <text class="dimension-comment">{{item.comment}}</text>
+            <!-- 维度亮点 -->
+            <view wx:if="{{item.highlights && item.highlights.length > 0}}" class="sub-section">
+              <text class="sub-title">亮点</text>
+              <view class="tag-list">
+                <text wx:for="{{item.highlights}}" wx:key="*this" class="tag tag-small tag-success">{{item}}</text>
+              </view>
+            </view>
+            <!-- 维度建议 -->
+            <view wx:if="{{item.suggestions && item.suggestions.length > 0}}" class="sub-section">
+              <text class="sub-title">建议</text>
+              <view class="tag-list">
+                <text wx:for="{{item.suggestions}}" wx:key="*this" class="tag tag-small tag-warning">{{item}}</text>
+              </view>
+            </view>
+          </view>
+        </view>
+        
+        <!-- 学习建议 -->
+        <view wx:if="{{evaluationData.recommendations}}" class="evaluation-section">
+          <text class="section-title">学习建议</text>
+          <view wx:if="{{evaluationData.recommendations.immediate && evaluationData.recommendations.immediate.length > 0}}" class="recommend-group">
+            <text class="recommend-title">即时改进</text>
+            <view wx:for="{{evaluationData.recommendations.immediate}}" wx:key="*this" class="recommend-item">
+              <text class="recommend-dot">•</text>
+              <text class="recommend-text">{{item}}</text>
+            </view>
+          </view>
+          <view wx:if="{{evaluationData.recommendations.shortTerm && evaluationData.recommendations.shortTerm.length > 0}}" class="recommend-group">
+            <text class="recommend-title">短期目标</text>
+            <view wx:for="{{evaluationData.recommendations.shortTerm}}" wx:key="*this" class="recommend-item">
+              <text class="recommend-dot">•</text>
+              <text class="recommend-text">{{item}}</text>
+            </view>
+          </view>
+          <view wx:if="{{evaluationData.recommendations.longTerm && evaluationData.recommendations.longTerm.length > 0}}" class="recommend-group">
+            <text class="recommend-title">长期提升</text>
+            <view wx:for="{{evaluationData.recommendations.longTerm}}" wx:key="*this" class="recommend-item">
+              <text class="recommend-dot">•</text>
+              <text class="recommend-text">{{item}}</text>
+            </view>
+          </view>
+        </view>
+        
+        <!-- 鼓励语 -->
+        <view wx:if="{{evaluationData.encouragement}}" class="evaluation-section encouragement-section">
+          <text class="encouragement-text">{{evaluationData.encouragement}}</text>
+        </view>
+      </scroll-view>
+      <view class="scroll-footer">
+        <view class="close-btn" bindtap="hideEvaluationModal">收下</view>
+      </view>
+    </view>
+  </view>
+</view>
